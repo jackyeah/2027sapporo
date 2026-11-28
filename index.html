@@ -708,24 +708,161 @@
   <path d="M60 145 H110 M40 155 H95 M70 135 H105" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
 </symbol>
 
-<!-- 1/8 自由活動（規劃中）：小樽運河雛形 + 問號 -->
-<symbol id="scene-tbd" viewBox="0 0 400 180">
-  <rect x="0" y="0" width="400" height="180" rx="22" fill="var(--wakatake-soft)"/>
-  <path d="M0 140 H400 V180 H0 Z" fill="var(--mizu-soft)" stroke="var(--ink)" stroke-width="2.5"/>
-  <g opacity="0.55">
-    <rect x="30" y="90" width="50" height="50" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
-    <rect x="90" y="75" width="45" height="65" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
-    <rect x="300" y="85" width="48" height="55" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
-    <rect x="350" y="70" width="40" height="70" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+<!-- 1/8 小樽：第一幕水族館企鵝散步 → 第二幕運河攝影師拍照 -->
+<symbol id="scene-otaru" viewBox="0 0 400 180">
+  <rect x="0" y="0" width="400" height="180" rx="22" fill="var(--yamabuki-soft)"/>
+
+  <!-- 第二幕：小樽運河 × 攝影師拍照（最終停留畫面） -->
+  <g class="otaru-fade-in-final">
+    <g>
+      <rect x="12" y="62" width="86" height="58" fill="#E8C9A3" stroke="var(--ink)" stroke-width="2.4"/>
+      <path d="M4 64 L55 38 L106 64 Z" fill="#fff" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="28" y="80" width="14" height="18" rx="7" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.8"/>
+      <rect x="66" y="80" width="14" height="18" rx="7" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.8"/>
+      <rect x="112" y="74" width="66" height="46" fill="#D9B48C" stroke="var(--ink)" stroke-width="2.4"/>
+      <path d="M106 76 L145 54 L184 76 Z" fill="#fff" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="138" y="88" width="14" height="18" rx="7" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.8"/>
+      <rect x="296" y="66" width="96" height="54" fill="#E8C9A3" stroke="var(--ink)" stroke-width="2.4"/>
+      <path d="M288 68 L344 42 L400 68 Z" fill="#fff" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="314" y="82" width="14" height="18" rx="7" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.8"/>
+      <rect x="358" y="82" width="14" height="18" rx="7" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.8"/>
+    </g>
+    <path d="M0 120 H400 V142 H0 Z" fill="var(--mizu)" stroke="var(--ink)" stroke-width="2.4"/>
+    <path d="M30 131 Q45 127 60 131 M180 133 Q198 129 216 133 M320 130 Q336 126 352 130" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M0 142 H400 V180 H0 Z" fill="#fff" stroke="var(--ink)" stroke-width="2.4"/>
+    <!-- 煤氣燈 -->
+    <g>
+      <rect x="203" y="96" width="5" height="78" fill="var(--ink)"/>
+      <path d="M197 96 H214 L211 82 H200 Z" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M198 82 L205.5 74 L213 82 Z" fill="var(--ink)"/>
+    </g>
+    <!-- 攝影師 -->
+    <g>
+      <path d="M48 174 Q46 144 62 142 Q78 144 76 174 Z" fill="var(--wakatake)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <circle cx="62" cy="126" r="13" fill="#F6DCC0" stroke="var(--ink)" stroke-width="2.4"/>
+      <path d="M49 124 Q50 110 62 111 Q74 110 75 122 Q66 118 58 120 Q52 121 49 124 Z" fill="var(--ink)"/>
+      <path d="M47 116 Q62 104 77 116 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M72 150 Q80 146 82 138" stroke="var(--ink)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <rect x="72" y="122" width="24" height="17" rx="3" fill="var(--ink)"/>
+      <rect x="76" y="119" width="8" height="4" rx="1" fill="var(--ink)"/>
+      <circle cx="92" cy="130.5" r="6" fill="var(--mizu)" stroke="#fff" stroke-width="1.6"/>
+    </g>
+    <g class="otaru-flash">
+      <path d="M108 120 L104 112 M112 128 H121 M108 138 L114 145 M104 108 L100 100" stroke="var(--yamabuki)" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    <!-- 被拍的一行人 -->
+      <g class="float-gentle" style="animation-delay:-0.4s">
+        <path d="M236 174 Q235 142 250 140 Q265 142 264 174 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="239" y="137" width="22" height="7" rx="3.5" fill="var(--mizu)" stroke="var(--ink)" stroke-width="1.8"/>
+        <circle cx="250" cy="124" r="13" fill="#F6DCC0" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M237 122 Q238 108 250 109 Q262 108 263 122 Q256 115 250 116 Q244 115 237 122 Z" fill="var(--ink)"/>
+        <path d="M243 125 q2 -2.5 4 0 M253 125 q2 -2.5 4 0" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M247 130 Q250 133 253 130" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="float-gentle" style="animation-delay:-1.6s">
+        <path d="M270 174 Q269 142 284 140 Q299 142 298 174 Z" fill="var(--mizu)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="273" y="137" width="22" height="7" rx="3.5" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.8"/>
+        <circle cx="284" cy="124" r="13" fill="#F6DCC0" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M271 122 Q272 108 284 109 Q296 108 297 122 Q290 115 284 116 Q278 115 271 122 Z" fill="var(--ink)"/>
+        <path d="M277 125 q2 -2.5 4 0 M287 125 q2 -2.5 4 0" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M281 130 Q284 133 287 130" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="float-gentle" style="animation-delay:-2.6s">
+        <path d="M304 174 Q303 142 318 140 Q333 142 332 174 Z" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="307" y="137" width="22" height="7" rx="3.5" fill="var(--coral)" stroke="var(--ink)" stroke-width="1.8"/>
+        <circle cx="318" cy="124" r="13" fill="#F6DCC0" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M305 122 Q306 108 318 109 Q330 108 331 122 Q324 115 318 116 Q312 115 305 122 Z" fill="var(--ink)"/>
+        <path d="M311 125 q2 -2.5 4 0 M321 125 q2 -2.5 4 0" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M315 130 Q318 133 321 130" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      </g>
+      <g class="float-gentle" style="animation-delay:-1.0s">
+        <path d="M338 174 Q337 142 352 140 Q367 142 366 174 Z" fill="var(--wakatake)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="341" y="137" width="22" height="7" rx="3.5" fill="var(--mizu)" stroke="var(--ink)" stroke-width="1.8"/>
+        <circle cx="352" cy="124" r="13" fill="#F6DCC0" stroke="var(--ink)" stroke-width="2.4"/>
+        <path d="M339 122 Q340 108 352 109 Q364 108 365 122 Q358 115 352 116 Q346 115 339 122 Z" fill="var(--ink)"/>
+        <path d="M345 125 q2 -2.5 4 0 M355 125 q2 -2.5 4 0" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M349 130 Q352 133 355 130" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M365 150 Q374 140 374 128" stroke="var(--ink)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M372 128 L370 120 M375 128 L378 121" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    <g fill="#fff" stroke="var(--ink)" stroke-width="1" opacity="0.85"><circle cx="40" cy="30" r="2.5"/><circle cx="110" cy="52" r="2"/><circle cx="170" cy="22" r="2.5"/><circle cx="240" cy="40" r="2"/><circle cx="300" cy="18" r="2.2"/><circle cx="365" cy="34" r="2.5"/><circle cx="60" cy="80" r="1.8"/><circle cx="215" cy="70" r="1.8"/></g>
   </g>
-  <g>
-    <rect x="55" y="138" width="4" height="30" fill="var(--ink)"/>
-    <circle cx="57" cy="134" r="7" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="2"/>
-  </g>
-  <path d="M150 155 Q170 145 200 155 Q170 150 150 155 Z" fill="#fff" stroke="var(--ink)" stroke-width="1.6" opacity="0.8"/>
-  <g class="float-gentle">
-    <circle cx="210" cy="75" r="36" fill="#fff" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 6"/>
-    <text x="210" y="90" font-size="40" font-weight="700" fill="var(--ink)" text-anchor="middle" font-family="inherit">?</text>
+
+  <!-- 第一幕：小樽水族館企鵝散步 -->
+  <g class="otaru-fade-out-early">
+    <rect x="0" y="0" width="400" height="180" rx="22" fill="var(--mizu-soft)"/>
+    <g opacity="0.75">
+      <rect x="282" y="62" width="100" height="58" fill="#fff" stroke="var(--ink)" stroke-width="2.2"/>
+      <path d="M274 64 L332 36 L390 64 Z" fill="var(--mizu)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="332" cy="84" r="10" fill="var(--mizu-soft)" stroke="var(--ink)" stroke-width="1.8"/>
+      <path d="M326 86 Q332 80 338 86 Q332 90 326 86 Z M338 86 L342 82 L342 90 Z" fill="var(--mizu)" stroke="var(--ink)" stroke-width="1"/>
+      <rect x="320" y="100" width="24" height="20" fill="var(--wakatake-soft)" stroke="var(--ink)" stroke-width="1.8"/>
+    </g>
+    <path d="M0 124 Q200 112 400 122 V180 H0 Z" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+    <!-- 看板 -->
+    <g>
+      <rect x="40" y="104" width="4" height="40" fill="#B08968" stroke="var(--ink)" stroke-width="1.4"/>
+      <rect x="10" y="82" width="64" height="26" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="2.2"/>
+      <text x="42" y="99.5" font-size="11" font-weight="700" fill="var(--ink)" text-anchor="middle" font-family="inherit">ペンギン散歩</text>
+    </g>
+    <!-- 腳印 -->
+    <g fill="var(--ink)" opacity="0.25">
+      <ellipse cx="90" cy="158" rx="3" ry="1.6"/><ellipse cx="104" cy="162" rx="3" ry="1.6"/>
+      <ellipse cx="118" cy="158" rx="3" ry="1.6"/><ellipse cx="132" cy="162" rx="3" ry="1.6"/>
+      <ellipse cx="146" cy="158" rx="3" ry="1.6"/>
+    </g>
+    <g transform="translate(178 164) scale(1)">
+      <g class="sway-gentle" style="transform-box:fill-box;animation-duration:1.1s;animation-delay:0s">
+        <ellipse cx="-6" cy="0" rx="6" ry="2.6" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.4"/>
+        <ellipse cx="6" cy="0" rx="6" ry="2.6" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M-13 -30 Q-23 -18 -19 -8" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M13 -30 Q23 -18 19 -8" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-22" rx="15" ry="22" fill="var(--ink)"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#fff"/>
+        <circle cx="-5" cy="-34" r="2.6" fill="#fff"/>
+        <circle cx="5" cy="-34" r="2.6" fill="#fff"/>
+        <circle cx="-5" cy="-34" r="1.2" fill="var(--ink)"/>
+        <circle cx="5" cy="-34" r="1.2" fill="var(--ink)"/>
+        <path d="M-3.5 -30 H3.5 L0 -25 Z" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="-9" cy="-27" r="2" fill="var(--coral)" opacity="0.6"/>
+        <circle cx="9" cy="-27" r="2" fill="var(--coral)" opacity="0.6"/>
+      </g>
+    </g>
+    <g transform="translate(228 164) scale(1.08)">
+      <g class="sway-gentle" style="transform-box:fill-box;animation-duration:1.1s;animation-delay:-0.55s">
+        <ellipse cx="-6" cy="0" rx="6" ry="2.6" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.4"/>
+        <ellipse cx="6" cy="0" rx="6" ry="2.6" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M-13 -30 Q-23 -18 -19 -8" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M13 -30 Q23 -18 19 -8" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-22" rx="15" ry="22" fill="var(--ink)"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#fff"/>
+        <circle cx="-5" cy="-34" r="2.6" fill="#fff"/>
+        <circle cx="5" cy="-34" r="2.6" fill="#fff"/>
+        <circle cx="-5" cy="-34" r="1.2" fill="var(--ink)"/>
+        <circle cx="5" cy="-34" r="1.2" fill="var(--ink)"/>
+        <path d="M-3.5 -30 H3.5 L0 -25 Z" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="-9" cy="-27" r="2" fill="var(--coral)" opacity="0.6"/>
+        <circle cx="9" cy="-27" r="2" fill="var(--coral)" opacity="0.6"/>
+      </g>
+    </g>
+    <g transform="translate(272 166) scale(0.78)">
+      <g class="sway-gentle" style="transform-box:fill-box;animation-duration:1.1s;animation-delay:-0.3s">
+        <ellipse cx="-6" cy="0" rx="6" ry="2.6" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.4"/>
+        <ellipse cx="6" cy="0" rx="6" ry="2.6" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1.4"/>
+        <path d="M-13 -30 Q-23 -18 -19 -8" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M13 -30 Q23 -18 19 -8" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-22" rx="15" ry="22" fill="var(--ink)"/>
+        <ellipse cx="0" cy="-14" rx="10" ry="14" fill="#fff"/>
+        <circle cx="-5" cy="-34" r="2.6" fill="#fff"/>
+        <circle cx="5" cy="-34" r="2.6" fill="#fff"/>
+        <circle cx="-5" cy="-34" r="1.2" fill="var(--ink)"/>
+        <circle cx="5" cy="-34" r="1.2" fill="var(--ink)"/>
+        <path d="M-3.5 -30 H3.5 L0 -25 Z" fill="var(--yamabuki)" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="-9" cy="-27" r="2" fill="var(--coral)" opacity="0.6"/>
+        <circle cx="9" cy="-27" r="2" fill="var(--coral)" opacity="0.6"/>
+      </g>
+    </g>
+    <g fill="#fff" stroke="var(--ink)" stroke-width="1" opacity="0.9"><circle cx="40" cy="30" r="2.5"/><circle cx="110" cy="52" r="2"/><circle cx="170" cy="22" r="2.5"/><circle cx="240" cy="40" r="2"/><circle cx="300" cy="18" r="2.2"/><circle cx="365" cy="34" r="2.5"/><circle cx="60" cy="80" r="1.8"/><circle cx="215" cy="70" r="1.8"/></g>
   </g>
 </symbol>
 
@@ -961,7 +1098,7 @@
 
 <footer class="site-footer">北海道賞雪 2027 ‧ 行程如有更動請以最新版本為準</footer>
 
-<script src="js/data.js?v=30"></script>
-<script src="js/app.js?v=24"></script>
+<script src="js/data.js?v=47"></script>
+<script src="js/app.js?v=30"></script>
 </body>
 </html>

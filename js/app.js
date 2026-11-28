@@ -9,7 +9,7 @@
 
   // 待辦清單雲端同步（Google Apps Script Web App 網址，見 apps-script/Code.gs）
   // 留空則只會存在自己瀏覽器的 localStorage，不會同步給其他人看
-  const CHECKLIST_API_URL = "https://script.google.com/macros/s/AKfycbx4s3O7T3LvIZ3mw_1CXXeSTh-HrebIxF1sOMm9iWmHmEBHgZYn-Z5KqSf9qU0g7RXWIw/exec";
+  const CHECKLIST_API_URL = "https://script.google.com/macros/s/AKfycbxQzfVgqZ8Ah1uTVaDEZrX8TSqxrn_zd9w4rX4wskzt6j9za1nKyuWCq7KiGgfxfHWkBQ/exec";
 
   let showPage = () => {};       // 由 initNav 賦值，供跨函式切換頁面
   let selectItineraryDay = () => {}; // 由 renderItinerary 賦值，供首頁「查看完整行程」按鈕使用
@@ -533,9 +533,9 @@
             <button class="day-plan-tab${p.id === activePlan.id ? " is-active" : ""}" data-plan-id="${p.id}">${p.label}</button>
           `).join("")}
         </div>
-        ${day.planNote ? `<div class="day-plan-note">${day.planNote}</div>` : ""}
       `;
     }
+    if (day.planNote) planTabsHtml += `<div class="day-plan-note">${day.planNote}</div>`;
 
     const itemsHtml = items.map((item, idx) => {
       if (item.type === "transport") {
@@ -569,12 +569,12 @@
           }).join("")}</div>
           <div class="timeline__activity">${item.activity || ""}</div>
           ${item.stops ? `
-            <ol class="timeline__stops">
+            <${item.stopsUnordered ? "ul" : "ol"} class="timeline__stops${item.stopsUnordered ? " timeline__stops--bullets" : ""}">
               ${item.stops.map(s => typeof s === "string"
                 ? `<li>${s}</li>`
                 : `<li>${s.name}${s.map ? ` <a href="${s.map}" target="_blank" rel="noopener">Google 地圖</a>` : ""}</li>`
               ).join("")}
-            </ol>
+            </${item.stopsUnordered ? "ul" : "ol"}>
           ` : ""}
           ${mealPick ? `
             <div class="timeline__meal-pick">
@@ -586,8 +586,8 @@
           ${item.note ? `
             <div class="timeline__note">
               ${item.note}
-              ${item.foodLink ? `
-                <button class="timeline__food-link" data-food-region="${item.foodLink}" title="前往美食清單">
+              ${item.foodLink || item.foodRef ? `
+                <button class="timeline__food-link" data-food-region="${item.foodLink || item.foodRef}" title="前往美食清單">
                   <svg><use href="#icon-food"/></svg>
                 </button>
               ` : ""}
@@ -629,9 +629,30 @@
       const day = TRIP_DATA.days.find(d => d.date === date);
       if (!day) return;
       activeDayPlan[date] = btn.dataset.planId;
-      panel.parentElement.innerHTML = buildTimelineHtml(day);
-      wireDayMemo(panel.parentElement.querySelector(".day-panel"));
+      swapDayPanel(panel.parentElement, buildTimelineHtml(day));
     });
+  }
+
+  /* 把 day panel 換成新的 HTML。若是同一天重繪（雲端同步回來、切換身份、切換方案、指定用餐…），
+     保留原本的 panel 與 Banner，只換掉其餘內容，避免 day-pop 進場動畫和 Banner 過場動畫重播而「跳一下」 */
+  function swapDayPanel(wrap, html) {
+    const tpl = document.createElement("div");
+    tpl.innerHTML = html;
+    const fresh = tpl.querySelector(".day-panel");
+    const prev = wrap.querySelector(".day-panel");
+
+    if (prev && fresh && prev.dataset.dayDate === fresh.dataset.dayDate) {
+      const keepScene = prev.querySelector(":scope > .day-scene");
+      [...prev.children].forEach(c => { if (c !== keepScene) c.remove(); });
+      [...fresh.children].forEach(c => {
+        if (keepScene && c.classList.contains("day-scene")) return;
+        prev.appendChild(c);
+      });
+      wireDayMemo(prev);
+    } else {
+      wrap.replaceChildren(...tpl.childNodes);
+      wireDayMemo(wrap.querySelector(".day-panel"));
+    }
   }
 
   /* ---------------- 行程頁：日期 tab + 時間軸 ---------------- */
@@ -649,8 +670,7 @@
 
     function renderDay(idx) {
       const day = TRIP_DATA.days[idx];
-      panelWrap.innerHTML = buildTimelineHtml(day);
-      wireDayMemo(panelWrap.querySelector(".day-panel"));
+      swapDayPanel(panelWrap, buildTimelineHtml(day));
 
       tabsWrap.querySelectorAll(".day-tab").forEach(t => {
         t.classList.toggle("is-active", Number(t.dataset.idx) === idx);

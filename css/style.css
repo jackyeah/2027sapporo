@@ -651,6 +651,15 @@ img, svg { display: block; max-width: 100%; }
   border: 1.6px solid var(--ink);
   border-radius: 50%;
 }
+/* 不分順序、自由選擇的清單（item.stopsUnordered）：改用圓點、不畫連接線 */
+.timeline__stops--bullets li::before {
+  content: "";
+  left: 4px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+}
+.timeline__stops--bullets li::after { display: none; }
 .timeline__stops li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -1209,6 +1218,16 @@ body.reduce-motion .avatar-flip { animation: none; }
   0%, 45% { opacity: 0; }
   58%, 100% { opacity: 1; }
 }
+
+/* ---------- 1/8 過場動畫：水族館企鵝散步 → 小樽運河攝影師拍照 ---------- */
+.otaru-fade-out-early { animation: jigoku-fade-out-early 8s ease-in-out forwards; }
+.otaru-fade-in-final { animation: jigoku-fade-in-final 8s ease-in-out forwards; }
+.otaru-flash { opacity: 0; animation: otaru-flash 2.4s ease-out 5s infinite; }
+@keyframes otaru-flash {
+  0%, 70%, 100% { opacity: 0; }
+  76%, 84% { opacity: 1; }
+}
+body.reduce-motion .otaru-flash { animation: none !important; opacity: 1; }
 
 /* ---------- 減少動態效果 ---------- */
 @media (prefers-reduced-motion: reduce) {

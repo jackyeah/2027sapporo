@@ -49,13 +49,13 @@ const TRIP_DATA = {
     { dateRange: "1/2", name: "洞爺湖畔亭 Toya Kohantei Hotel", note: "面湖房型可遠眺羊蹄山；頂樓有露天溫泉，邊泡湯邊看湖景" },
     { dateRange: "1/3", name: "ホテルまほろば Hotel Mahoroba", note: "登別溫泉，螃蟹吃到飽晚餐" },
     { dateRange: "1/4 - 1/6", name: "Bestdayever", note: "富良野雪場旁小木屋" },
-    { dateRange: "1/7 - 1/8", name: "東橫INN 北海道札幌站南口", note: "薄野商圈徒步範圍" }
+    { dateRange: "1/7 - 1/8", name: "東橫INN 北海道札幌站南口", note: "JR 札幌站南口步行約 5 分鐘，往返小樽、新千歲機場都方便" }
   ],
 
   // type: charter(包車) / uber / flight / walk
   transportMeta: {
     charter: { label: "包車", color: "coral" },
-    uber: { label: "Uber", color: "yamabuki" },
+    uber: { label: "Uber／DiDi", color: "yamabuki" },
     flight: { label: "飛機", color: "mizu" },
     walk: { label: "步行", color: "wakatake" },
     ride: { label: "搭車", color: "wakatake" }
@@ -70,11 +70,11 @@ const TRIP_DATA = {
       items: [
         { time: "6:30", place: "台中清泉崗機場", activity: "集合" },
         { time: "7:00", place: "台中清泉崗機場", activity: "登機手續", important: true },
-        { type: "transport", transport: "flight", label: "JX318　【RMQ】09:00 起飛 → 【CTS】15:55 抵達", note: "入關手續，可能需要排隊等候" },
-        { time: "16:30", place: "新千歲機場", activity: "搭包車前往飯店" },
+        { type: "transport", transport: "flight", label: "JX318　【RMQ】09:00 起飛 → 【CTS】15:55 抵達", note: "國際線入境（排隊入境審查、領行李、海關）一般約 45 分鐘～1.5 小時，碰上多班國際線同時抵達會更久；預計 16:45～17:30 出關" },
+        { time: "16:45-17:30", place: "新千歲機場", activity: "出關後搭包車前往飯店", note: "提醒：跟包車業者約 17:00 接機並提供航班號 JX318，請司機依實際出關時間等候；出關時間不確定，記得確認逾時等候是否另外收費" },
         { type: "transport", transport: "charter", label: "包車前往「洞爺湖」，車程 1.5 小時（單程接送 ¥45,000）" },
-        { time: "18:00", place: "洞爺湖畔亭飯店", activity: "Check in", note: "從飯店看往湖的方向可遠眺羊蹄山", stay: true },
-        { time: "17:30-20:30", place: "洞爺湖畔亭飯店", activity: "自助晚餐", note: "懷石小火鍋、小烤肉爐、北海道海鮮，現煮拉麵、甜點、霜淇淋機、刨冰機都有；湖景窗邊座位很熱門，建議提早入座", meal: true },
+        { time: "18:15-19:00", place: "洞爺湖畔亭飯店", activity: "Check in", note: "預計抵達時間，依出關時間而定；從飯店看往湖的方向可遠眺羊蹄山", stay: true },
+        { time: "17:30-20:30", place: "洞爺湖畔亭飯店", activity: "自助晚餐", note: "晚餐時段 17:30-20:30（已跟飯店確認）；預計 18:15～19:00 抵達，仍有約 1.5-2 小時可以吃，建議 Check in 後先吃飯再泡湯。提醒：如果入境排很久、預計 19:30 後才到，記得打電話告知飯店。懷石小火鍋、小烤肉爐、北海道海鮮，現煮拉麵、甜點、霜淇淋機、刨冰機都有；湖景窗邊座位很熱門", meal: true },
         { time: "", place: "洞爺湖畔亭頂樓", activity: "露天溫泉", note: "邊泡湯邊眺望洞爺湖夜景" },
         { time: "", place: "洞爺湖", activity: "湖邊散步看夜景", note: "附近可以去 Seicomart，這是北海道才有的便利商店" },
         { time: "21:00", place: "", activity: "鋒瑋 & 海蒂的兩人時間，請大家不要打擾", important: true }
@@ -92,8 +92,8 @@ const TRIP_DATA = {
         { type: "transport", transport: "charter", label: "包車前往「登別」，車程 1.5 小時（單程接送 ¥40,000）" },
         { time: "12:30", place: "Mahoroba", activity: "放行李" },
         { time: "13:00", place: "溫泉市場", activity: "閻魔炒麵（使用北海道小麥平打麵、特製醬汁與當地海鮮快炒）；登別硫磺泉溫泉蛋、蒸蛤蠣、炸牡蠣", meal: true },
-        { time: "15:00-16:30", place: "地獄谷", activity: "拍照、看景", highlight: true },
-        { time: "16:30-17:30", place: "登別溫泉街", activity: "逛街，依序走：", stops: ["貴泉堂本店（鬼怪紀念品）", "玉川本店（老字號伴手禮）", "閻魔堂（閻魔王機關表演）"] },
+        { time: "14:30-16:00", place: "地獄谷", activity: "拍照、看景", note: "1/3 日落約 16:15，提早到 14:30 開始才拍得到天亮的地獄谷；冬季步道積雪結冰，建議大家帶冰爪", highlight: true },
+        { time: "16:00-17:30", place: "登別溫泉街", activity: "逛街，依序走：", note: "閻魔堂「地獄の審判」機關表演場次 10:00、11:00、13:00、15:00、17:00、20:00、21:00，這段可以看 17:00 那場；天候不佳可能停演，出發前看一下官網公告", stops: ["貴泉堂本店（鬼怪紀念品）", "玉川本店（老字號伴手禮）", "閻魔堂（閻魔王機關表演）"] },
         { time: "17:30", place: "Mahoroba", activity: "Check in", stay: true },
         { time: "18:00", place: "Mahoroba", activity: "自助晚餐：北海道螃蟹吃到飽（長腳蟹、帝王蟹）、生魚片、干貝、甜蝦、鮭魚卵海鮮丼 DIY；開放式廚房現烤海鮮、天婦羅、拉麵、牛排", meal: true },
         { time: "", place: "", activity: "泡溫泉、休息" }
@@ -109,12 +109,12 @@ const TRIP_DATA = {
         { time: "9:30", place: "Mahoroba", activity: "Check out", stay: true },
         { type: "transport", transport: "charter", label: "包車前往「富良野市區」，車程 3 小時（本日約 8 小時包車，總費用 ¥75,000）" },
         { time: "12:30", place: "富良野市區", activity: "午餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true },
-        { type: "transport", transport: "charter", label: "包車前往「富良野雪場」，車程 1 小時" },
-        { time: "15:30", place: "Rhythm Furano", activity: "雪具租借、尺寸確認、試穿", highlight: true },
+        { type: "transport", transport: "charter", label: "包車前往「北の峰」雪場，車程約 10-15 分鐘" },
+        { time: "14:00-15:15", place: "Rhythm Furano", activity: "雪具租借、尺寸確認、試穿", note: "人多量尺寸、試穿比較花時間，多留一點；事先線上預約可從 13:00 起取件", highlight: true },
         { type: "transport", transport: "charter", label: "包車前往「CoopSapporo 超市 富良野店」，車程 14 分鐘" },
-        { time: "16:00-16:40", place: "CoopSapporo 超市 富良野店", activity: "採買食材，一起帶回民宿" },
+        { time: "15:30-16:30", place: "CoopSapporo 超市 富良野店", activity: "採買食材，一起帶回民宿" },
         { type: "transport", transport: "charter", label: "包車前往「Bestdayever」" },
-        { time: "17:00", place: "Bestdayever", activity: "Check in", stay: true },
+        { time: "17:00", place: "Bestdayever", activity: "Check in", note: "包車在這裡結束；本日包車 8 小時（9:30 出發，17:30 前要結束），中間留了約 30 分鐘緩衝，雪天路況讓車程拉長時可以先壓縮超市採買時間", stay: true },
         { time: "18:00", place: "Bestdayever", activity: "晚餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true }
       ]
     },
@@ -123,17 +123,18 @@ const TRIP_DATA = {
       weekday: "二",
       title: "富良野滑雪 Day 1",
       scene: "scene-snowboard-1",
+      planNote: "富良野可以用 Uber、DiDi 叫車，出發前記得先下載 App、綁好付款方式",
       items: [
         { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
-        { type: "transport", transport: "uber", label: "搭 Uber 前往「北の峰」，車程 10 分鐘" },
+        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
         { time: "09:00-12:00", place: "北の峰", activity: "教練課", highlight: true },
         { time: "12:00-13:00", place: "北の峰", activity: "午餐休息", meal: true },
         { time: "13:00-16:00", place: "北の峰", activity: "教練課", highlight: true },
-        { time: "16:00-17:00", place: "北の峰", activity: "自由滑雪" },
-        { type: "transport", transport: "uber", label: "搭 Uber 前往「森林精靈露台（ニングルテラス）」" },
+        { time: "16:00-17:00", place: "北の峰", activity: "自由滑雪", note: "北の峰一般纜車 16:00 停駛，16:00 後只剩夜間纜車（北の峰第1高速リフト，平日 16:00-18:00），需另購夜間票（平日大人 ¥3,100，2026-27 官網）；白天的票能不能搭夜間纜車可洽雪場 0167-22-1111" },
+        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「森林精靈露台（ニングルテラス）」" },
         { time: "18:00", place: "森林精靈露台（ニングルテラス）", activity: "夜間點燈散策、手作工坊小店", note: "園區內有賣小吃，可以在這邊先墊墊肚子", highlight: true },
         { time: "19:00", place: "ふらの歓寒村（Kan Kan Mura）", activity: "雪地點燈活動", highlight: true },
-        { type: "transport", transport: "uber", label: "搭 Uber 前往「Bestdayever」，車程 10 分鐘" },
+        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「Bestdayever」，車程 10 分鐘" },
         { time: "20:00", place: "Bestdayever", activity: "晚餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true }
       ]
     },
@@ -142,13 +143,14 @@ const TRIP_DATA = {
       weekday: "三",
       title: "富良野滑雪 Day 2",
       scene: "scene-snowboard-2",
+      planNote: "富良野可以用 Uber、DiDi 叫車，出發前記得先下載 App、綁好付款方式",
       items: [
         { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
-        { type: "transport", transport: "uber", label: "搭 Uber 前往「北の峰」，車程 10 分鐘" },
+        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
         { time: "09:00-12:00", place: "北の峰", activity: "教練課", highlight: true },
         { time: "12:00-13:00", place: "北の峰", activity: "午餐休息", meal: true },
-        { time: "13:00-17:00", place: "北の峰", activity: "自由滑雪", highlight: true },
-        { type: "transport", transport: "uber", label: "搭 Uber 前往「Bestdayever」，車程 10 分鐘" },
+        { time: "13:00-17:00", place: "北の峰", activity: "自由滑雪", note: "北の峰一般纜車 16:00 停駛，16:00 後只剩夜間纜車（北の峰第1高速リフト，平日 16:00-18:00），需另購夜間票（平日大人 ¥3,100，2026-27 官網）；白天的票能不能搭夜間纜車可洽雪場 0167-22-1111", highlight: true },
+        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「Bestdayever」，車程 10 分鐘" },
         { time: "18:00", place: "Bestdayever", activity: "晚餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true }
       ]
     },
@@ -157,124 +159,79 @@ const TRIP_DATA = {
       weekday: "四",
       title: "富良野滑雪 Day 3 → 移動札幌薄野",
       scene: "scene-snowboard-3",
-      planNote: "自由行彈性行程，兩種方案都列出來，當天可依現場狀況再決定",
-      plans: [
+      items: [
+        { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
+        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
+        { time: "10:00-12:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
+        { time: "12:00-13:00", place: "北の峰", activity: "午餐", note: "雪場內用餐，餐廳選擇依現場為主", meal: true },
+        { time: "13:00-14:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
+        { time: "14:00", place: "Rhythm Furano", activity: "歸還雪具", note: "包車 14:00 在 Rhythm 接人，之後同一台車一路載到札幌：Bestdayever 拿行李 → YUMA → 札幌，中途停靠、等候都跟包車業者先確認（原本報價為單程接送 ¥46,000）" },
+        { type: "transport", transport: "charter", label: "包車回「Bestdayever」拿行李，車程約 10 分鐘" },
+        { time: "14:15", place: "Bestdayever", activity: "拿行李、Check out", note: "建議早上出門滑雪前就先把行李打包好，回來直接搬上車", stay: true },
+        { type: "transport", transport: "charter", label: "同一台包車前往「YUMA（遊馬）」，車程約 5-10 分鐘，行李留在車上" },
+        { time: "14:30-15:15", place: "YUMA（遊馬）", activity: "體驗狗狗拉雪橇", note: "狗雪橇冬季營業 9:00-15:00（旅遊網站資料），體驗約 20-30 分鐘（含說明），所以要在 15:00 前開始；預約時順便確認最晚幾點可以開始；需事先電話預約 0167-23-5110", highlight: true, needsBooking: true },
+        { type: "transport", transport: "charter", label: "同一台包車直接前往「東橫INN 北海道札幌站南口」，車程約 2 小時" },
+        { time: "17:15", place: "東橫INN 北海道札幌站南口", activity: "Check in", stay: true },
         {
-          id: "slope-lunch",
-          label: "方案一：雪場用餐",
-          items: [
-            { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
-            { type: "transport", transport: "uber", label: "搭 Uber 前往「北の峰」，車程 10 分鐘" },
-            { time: "10:00-12:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
-            { time: "12:00-13:00", place: "北の峰", activity: "午餐", note: "雪場內用餐，餐廳選擇依現場為主", meal: true },
-            { time: "13:00-14:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
-            { time: "14:00", place: "Rhythm Furano", activity: "歸還雪具" },
-            { type: "transport", transport: "charter", label: "包車回「Bestdayever」拿行李" },
-            { time: "14:30", place: "Bestdayever", activity: "拿行李、Check out", stay: true },
-            { type: "transport", transport: "uber", label: "搭 Uber 前往「YUMA（遊馬）」，車程約 5-10 分鐘" },
-            { time: "14:45-15:15", place: "YUMA（遊馬）", activity: "體驗狗狗拉雪橇", note: "官網冬季最後報到時間為 15:00，體驗約 20-30 分鐘，建議 14:45 前抵達較保險；需事先電話預約 0167-23-5110", highlight: true, needsBooking: true },
-            { type: "transport", transport: "charter", label: "包車前往「東橫INN 北海道札幌薄野十字路口」，車程 2 小時（單程接送 ¥46,000）" },
-            { time: "17:15", place: "東橫INN 北海道札幌站南口", activity: "Check in", stay: true },
-            { time: "17:45-18:25", place: "狸小路商店街", activity: "逛街、Shopping" },
-            { time: "18:25-18:45", place: "ボークス札幌ショールーム", activity: "volks 公仔模型店", note: "PIVOT CROSS 6F，大通駅步行約 2 分鐘；<a href=\"https://maps.app.goo.gl/cPWtv4hqPiAcy2W79\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>" },
-            { time: "18:45-19:05", place: "ちいかわらんど 札幌パルコ店", activity: "吉伊卡哇周邊商店", note: "札幌PARCO本館地下2F，大通駅直結；2025/7 改裝後疑似改為事前預約制，請上官網或電話 011-213-0313 確認入場方式；<a href=\"https://maps.app.goo.gl/Yyask5Y449bMp9DR9\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", needsBooking: true },
-            { time: "19:05-19:25", place: "大通公園／札幌電視塔", activity: "電視塔夜景、天橋拍照", note: "電視塔前的人行天橋是日劇《First Love 初戀》取景地，晴道走過這座橋尋找投幣洗衣店", highlight: true },
-            { time: "19:45", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true },
-            {
-              time: "21:15",
-              place: "薄野街區",
-              activity: "看夜景、拍照：薄野十字路口（NIKKA 威士忌大看板）、札幌路面電車、COCONO SUSUKINO、元祖札幌拉麵橫丁、薄野南側霓虹街道",
-              highlight: true
-            },
-            { time: "22:45~", place: "居酒屋", activity: "喝酒、串燒", meal: true }
+          time: "17:45-19:45",
+          place: "狸小路／大通一帶",
+          activity: "自由逛街：以下幾個點都在附近，大家自由選擇想去哪逛，不用照順序一個一個跑",
+          note: "19:45 在 SHO-RIN 薄野本店集合吃湯咖哩。ちいかわらんど 2025/7 改裝後疑似改為事前預約制，想去的話請先上官網或電話 011-213-0313 確認入場方式；電視塔前的人行天橋是日劇《First Love 初戀》取景地，晴道走過這座橋尋找投幣洗衣店",
+          highlight: true,
+          stopsUnordered: true,
+          stops: [
+            "狸小路商店街：逛街、Shopping",
+            { name: "ボークス札幌ショールーム：volks 公仔模型店（PIVOT CROSS 6F，大通駅步行約 2 分鐘）", map: "https://maps.app.goo.gl/cPWtv4hqPiAcy2W79" },
+            { name: "ちいかわらんど 札幌パルコ店：吉伊卡哇周邊商店（札幌PARCO本館地下2F，大通駅直結，可能需預約）", map: "https://maps.app.goo.gl/Yyask5Y449bMp9DR9" },
+            "大通公園／札幌電視塔：電視塔夜景、天橋拍照"
           ]
         },
+        { time: "19:45", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true },
         {
-          id: "town-lunch",
-          label: "方案二：市區用餐",
-          items: [
-            { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
-            { type: "transport", transport: "uber", label: "搭 Uber 前往「北の峰」，車程 10 分鐘" },
-            { time: "10:00-13:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
-            { time: "13:30", place: "Rhythm Furano", activity: "歸還雪具" },
-            { type: "transport", transport: "charter", label: "包車前往「富良野市區」，車程約 15 分鐘" },
-            { time: "14:00", place: "富良野市區", activity: "午餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true },
-            { type: "transport", transport: "charter", label: "包車回「Bestdayever」拿行李" },
-            { time: "15:00", place: "Bestdayever", activity: "拿行李、Check out", stay: true },
-            { type: "transport", transport: "charter", label: "包車前往「東橫INN 北海道札幌薄野十字路口」，車程 2 小時（單程接送 ¥46,000）" },
-            { time: "17:00", place: "東橫INN 北海道札幌站南口", activity: "Check in", stay: true },
-            { time: "17:30-18:10", place: "狸小路商店街", activity: "逛街、Shopping" },
-            { time: "18:10-18:30", place: "ボークス札幌ショールーム", activity: "volks 公仔模型店", note: "PIVOT CROSS 6F，大通駅步行約 2 分鐘；<a href=\"https://maps.app.goo.gl/cPWtv4hqPiAcy2W79\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>" },
-            { time: "18:30-18:50", place: "ちいかわらんど 札幌パルコ店", activity: "吉伊卡哇周邊商店", note: "札幌PARCO本館地下2F，大通駅直結；2025/7 改裝後疑似改為事前預約制，請上官網或電話 011-213-0313 確認入場方式；<a href=\"https://maps.app.goo.gl/Yyask5Y449bMp9DR9\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", needsBooking: true },
-            { time: "18:50-19:10", place: "大通公園／札幌電視塔", activity: "電視塔夜景、天橋拍照", note: "電視塔前的人行天橋是日劇《First Love 初戀》取景地，晴道走過這座橋尋找投幣洗衣店", highlight: true },
-            { time: "19:30", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true },
-            {
-              time: "21:00",
-              place: "薄野街區",
-              activity: "看夜景、拍照：薄野十字路口（NIKKA 威士忌大看板）、札幌路面電車、COCONO SUSUKINO、元祖札幌拉麵橫丁、薄野南側霓虹街道",
-              highlight: true
-            },
-            { time: "22:30~", place: "居酒屋", activity: "喝酒、串燒", meal: true }
-          ]
-        }
+          time: "21:15",
+          place: "薄野街區",
+          activity: "看夜景、拍照：薄野十字路口（NIKKA 威士忌大看板）、札幌路面電車、COCONO SUSUKINO、元祖札幌拉麵橫丁、薄野南側霓虹街道",
+          highlight: true
+        },
+        { time: "22:45~", place: "SEIS（せいす）", activity: "居酒屋：喝酒、續攤", note: "口袋名單裡的狸小路人氣創意日式居酒屋，以北海道新鮮海鮮、釜炊米飯及精選日本酒聞名；<a href=\"https://maps.app.goo.gl/9dPNq4UNr8oBnPWp8\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", foodRef: "sapporo", meal: true }
       ]
     },
     {
       date: "1/8",
       weekday: "五",
-      title: "自由活動日：小樽 or 札幌",
-      scene: "scene-tbd",
+      title: "自由活動日：小樽",
+      scene: "scene-otaru",
       planNote: "這天沒有包車，交通以 JR／巴士為主；札幌雪祭要 2/4-2/11 才開始，不過市區幾個會場的ホワイトイルミネーション（白色燈飾）1 月仍在展出，晚上可以安排過去看",
-      plans: [
+      items: [
+        { time: "07:30-08:30", place: "札幌市區／小樽", activity: "吃早餐", note: "不在東橫INN吃早餐，改在札幌市區或抵達小樽後再吃；目標搭 09:00 祝津線巴士去水族館，札幌吃的話約 08:15 前要搭上 JR，若在小樽吃則要更早出發", meal: true },
+        { type: "transport", transport: "ride", label: "搭 JR 前往「小樽駅」，車程約 35 分鐘" },
+        { type: "transport", transport: "ride", label: "轉搭中央巴士前往「小樽水族館」，小樽駅前 3 號乘車處上車，車程約 20-25 分鐘。去程發車（Jorudan 1/8 時刻）：11 祝津線 07:25、08:25、09:00、10:00；10 おたる水族館線 08:40、09:40、10:40；直行 10 號 10:20 起每小時一班。要 10:00 入館建議搭 09:00 祝津線或 09:40 おたる水族館線" },
+        { time: "10:00-13:00", place: "小樽水族館", activity: "參觀小樽水族館、看企鵝散步", note: "冬季營業時間 10:00～16:00（最後入館為閉館前 30 分鐘，即 15:30）；企鵝散步每日場次：11:30、12:40、13:30、14:40（共 4 場），這個時段可以看 11:30、12:40 兩場；旅遊網站建議參觀約 2-3 小時，館內有坡度", highlight: true },
+        { type: "transport", transport: "ride", label: "搭巴士返回「小樽駅」，車程約 20-25 分鐘。回程發車（Jorudan 1/8 時刻）：12:32、12:50（直行）、13:06、13:32、13:50（直行）、14:06；13:00 離館可搭 13:06 おたる水族館線或 13:32 祝津線" },
+        { time: "13:30-14:30", place: "三角市場", activity: "海鮮市場、海鮮丼", note: "營業時間：市場 6:00-17:00、食堂約 7:00-17:00（各店不同），13:30 去時間沒問題；JR小樽駅旁，以新鮮海膽、帝王蟹及豪華海鮮丼聞名；<a href=\"https://maps.app.goo.gl/7qii2Y9oG7diXLYs6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true },
+        { time: "14:30-16:00", place: "小樽運河", activity: "攝影師拍照＋運河散策", note: "已約攝影師拍照（方案 90 分鐘），三角市場吃完就過去，拍完再慢慢逛小樽；集合地點依攝影師安排。沿岸保留復古石造倉庫，冬季白雪與煤氣燈交織；<a href=\"https://maps.app.goo.gl/ofiSEMWCHacASSAG9\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
         {
-          id: "otaru",
-          label: "方案一：小樽",
-          items: [
-            { time: "07:00-07:30", place: "東橫INN", activity: "起床吃早餐", meal: true },
-            { type: "transport", transport: "ride", label: "搭 JR 前往「小樽駅」，車程約 35 分鐘" },
-            { type: "transport", transport: "ride", label: "轉搭巴士前往「小樽水族館」，確切交通時間待確認" },
-            { time: "09:00-11:00", place: "小樽水族館", activity: "參觀小樽水族館", highlight: true },
-            { type: "transport", transport: "ride", label: "搭巴士返回「小樽駅」" },
-            { time: "11:15-11:45", place: "三角市場", activity: "海鮮早市、海鮮丼", note: "JR小樽駅旁，以新鮮海膽、帝王蟹及豪華海鮮丼聞名；<a href=\"https://maps.app.goo.gl/7qii2Y9oG7diXLYs6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true },
-            { time: "11:45-12:30", place: "小樽運河", activity: "運河散策、拍照", note: "沿岸保留復古石造倉庫，冬季白雪與煤氣燈交織；<a href=\"https://maps.app.goo.gl/ofiSEMWCHacASSAG9\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
-            { time: "12:30-13:00", place: "小樽浮世繪美術館", activity: "逛浮世繪展覽（可視興趣彈性跳過）", note: "收藏葛飾北齋等名家作品；<a href=\"https://maps.app.goo.gl/ZXCCBekR1XoPWT5r5\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>" },
-            {
-              time: "13:00-18:30",
-              place: "小樽市區",
-              activity: "自由逛街＋覓食：晚餐看到什麼吃什麼，不特別排定，逛到哪吃到哪",
-              note: "堺町通り商店街沿途可順遊以下幾間特色店，純參考不用每間都排；兩間オルゴール堂冬季約 18:00 打烊，建議安排在下午較早時段，傍晚留給蒸氣鐘拍照、雪景漫步；<a href=\"https://maps.app.goo.gl/q23VrpgVncU815dB6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>",
-              foodLink: "otaru",
-              meal: true,
-              stops: [
-                { name: "三角市場／渡海家 拉麵", map: "https://maps.app.goo.gl/qFCS4Mm4smRy9jW46" },
-                { name: "ポプラファーム小樽店 哈蜜瓜冰淇淋", map: "https://maps.app.goo.gl/YVuM2bcshN9LMxDq9" },
-                { name: "ちいかわもぐもぐ本舗 小樽店", map: "https://maps.app.goo.gl/pTsM19btoabbwpkRA" },
-                { name: "SNOOPY茶屋 小樽店", map: "https://maps.app.goo.gl/UD2HqVktEy7HnJVc9" },
-                { name: "小樽オルゴール堂蒸気からくり時計", map: "https://maps.app.goo.gl/J8CCXNP465eWRzAT7" },
-                { name: "小樽オルゴール堂 本館", map: "https://maps.app.goo.gl/arHtz6bzMWL9m4mA8" },
-                { name: "オルゴール堂海鳴楼", map: "https://maps.app.goo.gl/JvBhQEPqhR6faEnD7" }
-              ]
-            },
-            { time: "19:00-19:48", place: "天狗山", activity: "搭纜車看夜景", note: "日本新三大夜景之一；冬季上山末班纜車 19:48，下山末班 20:00，建議晚餐後直接前往，不要太晚；<a href=\"https://maps.app.goo.gl/w6o7pMmhCVdetj3H7\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
-            { type: "transport", transport: "ride", label: "搭 JR 返回「札幌駅」，車程約 35 分鐘（小樽末班車 23:08，時間很寬裕）" },
-            { time: "21:00~", place: "札幌市區", activity: "自由活動", note: "回到札幌後沒有安排行程，可自由逛薄野、看ホワイトイルミネーション（白色燈飾）或回飯店休息" }
+          time: "16:00-17:45",
+          place: "小樽市區",
+          activity: "自由逛街＋吃點心：看到什麼吃什麼，逛到哪吃到哪",
+          note: "堺町通り商店街沿途可順遊以下幾間特色店，純參考不用每間都排，每間的營業時間標在店名後面。⚠️ 提醒：堺町通り的店大多 17:30-18:00 就打烊，ちいかわ、SNOOPY 茶屋 17:30 關門，想去的話拍完照先去；蒸氣鐘在戶外，天黑後也能拍。營業時間可能變動，出發前再查一次；<a href=\"https://maps.app.goo.gl/q23VrpgVncU815dB6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>",
+          foodLink: "otaru",
+          meal: true,
+          stops: [
+            { name: "ポプラファーム小樽店 哈蜜瓜冰淇淋（10:30-18:30，L.O. 18:00；在出抜小路內）", map: "https://maps.app.goo.gl/YVuM2bcshN9LMxDq9" },
+            { name: "オルゴール堂海鳴楼（營業時間未查到，出發前確認）", map: "https://maps.app.goo.gl/JvBhQEPqhR6faEnD7" },
+            { name: "ちいかわもぐもぐ本舗 小樽店（9:30-17:30）", map: "https://maps.app.goo.gl/pTsM19btoabbwpkRA" },
+            { name: "SNOOPY茶屋 小樽店（9:30-17:30，外帶 17:00 截止）", map: "https://maps.app.goo.gl/UD2HqVktEy7HnJVc9" },
+            { name: "小樽オルゴール堂蒸気からくり時計（戶外，隨時可看）", map: "https://maps.app.goo.gl/J8CCXNP465eWRzAT7" },
+            { name: "小樽オルゴール堂 本館（9:00-18:00）", map: "https://maps.app.goo.gl/arHtz6bzMWL9m4mA8" }
           ]
         },
-        {
-          id: "sapporo-snowmobile",
-          label: "方案二：札幌雪上摩托車",
-          items: [
-            { time: "08:00-09:00", place: "東橫INN", activity: "起床吃早餐", meal: true },
-            { type: "transport", transport: "ride", label: "雪上摩托車行程專車接送，前往「定山溪」，車程約 60-80 分鐘" },
-            { time: "10:30-11:30", place: "定山溪", activity: "雪上摩托車體驗", note: "需事先線上或電話報名，並確認是否含飯店接送", highlight: true, needsBooking: true },
-            { time: "11:30-13:00", place: "定山溪", activity: "溫泉足湯、午餐", meal: true },
-            { type: "transport", transport: "ride", label: "搭乘じょうてつバス返回「札幌駅」，車程約 60-80 分鐘" },
-            { time: "14:30", place: "大通公園／狸小路", activity: "自由活動，也可改去円山動物園（冬季企鵝散步）或白色戀人公園" },
-            { time: "17:30", place: "札幌市區", activity: "晚餐", note: "待討論，可參考美食清單", foodLink: "sapporo", meal: true },
-            { type: "transport", transport: "ride", label: "搭 JR北海道巴士「啓明線」直達「もいわ山ロープウェイ」，車程約 37 分鐘，僅 17-19 時夜景班次（一天約 3 班，建議出發前查好時刻）" },
-            { time: "19:30", place: "藻岩山", activity: "搭纜車＋迷你登山纜車上山頂看夜景", note: "日本新三大夜景之一，回程留意末班車時間；沿路行經駅前通／南一条通也能順便看到ホワイトイルミネーション", highlight: true }
-          ]
-        }
+        { type: "transport", transport: "ride", label: "從小樽駅前 4 號乘車處搭中央巴士 9 天狗山ロープウェイ線上山。上山發車（Jorudan 1/8 時刻）：17:40、18:10、18:40、19:10，建議搭 18:10" },
+        { time: "18:30-19:30", place: "天狗山", activity: "搭纜車看夜景", note: "日本新三大夜景之一；冬季上山末班纜車 19:48，下山末班 20:00；為了趕渡海家最後點餐，19:30 前要下山搭巴士；<a href=\"https://maps.app.goo.gl/w6o7pMmhCVdetj3H7\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
+        { type: "transport", transport: "ride", label: "搭 9 天狗山ロープウェイ線巴士返回「小樽駅前」。下山發車（Jorudan 1/8 時刻）：19:07、19:37、20:07、20:42、21:17（末班），建議搭 19:37" },
+        { time: "20:00-20:45", place: "らーめん渡海家", activity: "晚餐：拉麵", note: "在 JR 小樽駅附近，不在堺町通り商店街上，所以安排在天狗山下山回到車站後、搭 JR 回札幌前吃；最後點餐 20:30，下山務必搭 19:37 的巴士（20:07 那班到站可能趕不上）。營業時間 11:00-15:00、17:00-21:30（L.O. 20:30），週二公休（各網站資訊不一，出發前建議電話確認 0134-24-6255）；<a href=\"https://maps.app.goo.gl/qFCS4Mm4smRy9jW46\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true },
+        { type: "transport", transport: "ride", label: "搭 JR 返回「札幌駅」，車程約 35 分鐘（小樽末班車 23:08，時間很寬裕）" },
+        { time: "21:45~", place: "札幌市區", activity: "自由活動", note: "回到札幌後沒有安排行程，可自由逛薄野、看ホワイトイルミネーション（白色燈飾）或回飯店休息" }
       ]
     },
     {
@@ -447,8 +404,8 @@ const TRIP_DATA = {
             category: "小樽（1/8）",
             color: "wakatake",
             items: [
-              { name: "小樽運河", desc: "沿岸復古石造倉庫搭配冬季白雪與煤氣燈，氛圍感十足，是小樽最經典的拍照景點。1/8 10:15-11:00 行程內。", map: "https://maps.app.goo.gl/ofiSEMWCHacASSAG9", ig: "https://www.instagram.com/reel/C3cv3CgPX5N/?srtk=bDJucTRlaHRzdnYw" },
-              { name: "天狗山夜景", desc: "日本新三大夜景之一，山頂視野遼闊，夜晚纜車＋夜景很適合拍一組有紀念性的合照。1/8 19:00-19:48 行程內。", map: "https://maps.app.goo.gl/w6o7pMmhCVdetj3H7" }
+              { name: "小樽運河", desc: "沿岸復古石造倉庫搭配冬季白雪與煤氣燈，氛圍感十足，是小樽最經典的拍照景點。1/8 14:30-16:00 行程內。", map: "https://maps.app.goo.gl/ofiSEMWCHacASSAG9", ig: "https://www.instagram.com/reel/C3cv3CgPX5N/?srtk=bDJucTRlaHRzdnYw" },
+              { name: "天狗山夜景", desc: "日本新三大夜景之一，山頂視野遼闊，夜晚纜車＋夜景很適合拍一組有紀念性的合照。1/8 18:30-19:30 行程內。", map: "https://maps.app.goo.gl/w6o7pMmhCVdetj3H7" }
             ]
           },
           {
@@ -457,7 +414,7 @@ const TRIP_DATA = {
             items: [
               { name: "大通公園／電視塔天橋", desc: "電視塔前的人行天橋是日劇《First Love 初戀》取景地，晚上有電視塔夜景加持，都會感十足。1/7 傍晚行程內。" },
               { name: "薄野十字路口", desc: "NIKKA 威士忌大看板、路面電車、霓虹街景，很有日劇感的都市夜景。1/7 晚上行程內。" },
-              { name: "藻岩山夜景", desc: "日本新三大夜景之一，山頂視野極佳，但班次較少需抓緊時間，為 1/8 方案二的備案景點。" }
+              { name: "藻岩山夜景", desc: "日本新三大夜景之一，山頂視野極佳，但班次較少需抓緊時間，目前未排入行程。" }
             ]
           }
         ]
