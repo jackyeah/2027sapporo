@@ -563,11 +563,11 @@
       return `
         <div class="timeline__event ${eventClasses}">
           ${item.time ? `<div class="timeline__time">${item.time}</div>` : ""}
-          <div class="timeline__place">${item.place || ""}${item.highlight ? '<span class="tag tag--must">必去</span>' : ""}${item.needsBooking ? '<span class="tag tag--booking">需預約</span>' : ""}${item.important ? '<span class="tag tag--important">重要</span>' : ""}${item.stay ? '<span class="tag tag--stay">住宿</span>' : ""}${item.meal ? '<span class="tag tag--meal">用餐</span>' : ""}${(item.people || []).map(pid => {
+          <div class="timeline__place">${item.place || ""}${item.highlight ? '<span class="tag tag--must">必去</span>' : ""}${item.needsBooking ? '<span class="tag tag--booking">需預約</span>' : ""}${item.important ? '<span class="tag tag--important">重要</span>' : ""}${item.stay ? '<span class="tag tag--stay">住宿</span>' : ""}${item.meal ? '<span class="tag tag--meal">用餐</span>' : ""}${item.tentative && !mealPick ? '<span class="tag tag--tentative">暫定</span>' : ""}${(item.people || []).map(pid => {
             const p = PEOPLE.find(person => person.id === pid);
             return p ? `<span class="tag tag--person" style="background:var(--${p.color})">${p.name}專屬</span>` : "";
           }).join("")}</div>
-          <div class="timeline__activity">${item.activity || ""}</div>
+          <div class="timeline__activity${item.tentative && mealPick ? " is-replaced" : ""}">${item.activity || ""}</div>
           ${item.stops ? `
             <${item.stopsUnordered ? "ul" : "ol"} class="timeline__stops${item.stopsUnordered ? " timeline__stops--bullets" : ""}">
               ${item.stops.map(s => typeof s === "string"
@@ -579,7 +579,7 @@
           ${mealPick ? `
             <div class="timeline__meal-pick">
               <svg><use href="#icon-food"/></svg>
-              已指定：${escapeHtml(mealPick.itemName || "")}${mealPickPerson ? `（${mealPickPerson.name} 指定）` : ""}
+              ${item.tentative ? "改吃" : "已指定"}：${escapeHtml(mealPick.itemName || "")}${mealPickPerson ? `（${mealPickPerson.name} 指定）` : ""}
               <button class="timeline__meal-unpick" data-slot-key="${slotKey}" title="取消指定">✕</button>
             </div>
           ` : ""}
@@ -587,7 +587,7 @@
             <div class="timeline__note">
               ${item.note}
               ${item.foodLink || item.foodRef ? `
-                <button class="timeline__food-link" data-food-region="${item.foodLink || item.foodRef}" title="前往美食清單">
+                <button class="timeline__food-link" data-food-region="${[].concat(item.foodLink || item.foodRef)[0]}" title="前往美食清單">
                   <svg><use href="#icon-food"/></svg>
                 </button>
               ` : ""}
@@ -953,7 +953,8 @@
               dayDate: day.date,
               weekday: day.weekday,
               planLabel,
-              regionId: item.foodLink,
+              regionIds: [].concat(item.foodLink),
+              mealLabel: item.mealLabel,
               time: item.time,
               place: item.place,
               activity: item.activity,
@@ -967,12 +968,12 @@
 
   function mealSlotLabel(slot) {
     const planPart = slot.planLabel ? `〔${slot.planLabel}〕` : "";
-    const where = slot.activity || slot.place || "";
+    const where = slot.mealLabel || slot.activity || slot.place || "";
     return `${slot.dayDate}(${slot.weekday}) ${planPart}${slot.time ? slot.time + " " : ""}${where}`;
   }
 
   function buildFoodAssignHtml(regionId, itemId, itemName) {
-    const slots = getAllMealSlots().filter(s => s.regionId === regionId);
+    const slots = getAllMealSlots().filter(s => s.regionIds.includes(regionId));
     if (!slots.length) return "";
     const assignedSlotKey = findSlotKeyForItem(itemId);
     return `
@@ -1114,6 +1115,8 @@
         </div>
       `).join("");
 
+    renderSettlement();
+
     const tabs = document.querySelectorAll(".finance-tab");
     tabs.forEach(t => {
       t.addEventListener("click", () => {
@@ -1123,6 +1126,100 @@
         });
       });
     });
+  }
+
+  /* ---------------- 收款進度 ---------------- */
+  const fmtMoney = (cur, n) => (cur === "jpy" ? "¥" : "$") + n.toLocaleString("en-US");
+
+  function renderSettlement() {
+    const st = TRIP_DATA.settlement;
+    const list = document.getElementById("settleList");
+    if (!st || !list) return;
+    const me = getMyIdentity();
+    const personName = id => (PEOPLE.find(p => p.id === id) || {}).name || id;
+
+    list.innerHTML = st.households.map(h => {
+      const isMine = !!me && h.members.includes(me.id);
+      const totals = {};
+      let pendingCount = 0;
+      const rate = st.twdPerJpy;
+      const rows = st.items.map(item => {
+        // 每人金額加總成這一戶的金額；null 代表金額還沒確定
+        const sum = {};
+        h.members.forEach(m => {
+          const a = item.amounts[m] || item.amounts.all;
+          Object.keys(a).forEach(c => {
+            sum[c] = a[c] == null || sum[c] === null ? null : (sum[c] || 0) + a[c];
+          });
+        });
+        const paid = !h.self && (h.paid || []).includes(item.key);
+        const status = h.self ? "self" : paid ? "paid" : "due";
+        let main, sub = "";
+        if ("twd" in sum && sum.twd === null) {
+          main = "12/14 確認";
+          if (sum.jpy) sub = `訂房價 ${fmtMoney("jpy", sum.jpy)}`;
+          if (status === "due") pendingCount++;
+        } else if (h.payIn === "jpy" && status === "due" && sum.twd != null) {
+          // 台幣收款金額（含手續費）換算成日幣
+          if (rate) {
+            const jpy = Math.round(sum.twd / rate);
+            main = fmtMoney("jpy", jpy);
+            sub = `${fmtMoney("twd", sum.twd)} 換算`;
+            totals.jpy = (totals.jpy || 0) + jpy;
+          } else {
+            main = fmtMoney("twd", sum.twd);
+            sub = "匯率確定後換算日幣";
+            totals.twd = (totals.twd || 0) + sum.twd;
+          }
+        } else {
+          const cur = sum.twd != null ? "twd" : "jpy";
+          main = fmtMoney(cur, sum[cur]);
+          if (status === "due") totals[cur] = (totals[cur] || 0) + sum[cur];
+        }
+        const label = { self: "不用收", paid: "已付", due: "待付" }[status];
+        const pending = main === "12/14 確認";
+        return `
+          <li class="settle-row settle-row--${status}${pending ? " is-pending" : ""}">
+            <span class="settle-row__label">${item.label}${item.note ? `<small>${item.note}</small>` : ""}</span>
+            <span class="settle-row__amount">${main}${sub ? `<small>${sub}</small>` : ""}</span>
+            <span class="settle-chip settle-chip--${status}">${label}</span>
+          </li>`;
+      }).join("");
+      const parts = Object.keys(totals).map(c => fmtMoney(c, totals[c]));
+      if (pendingCount) parts.push("住宿（12/14 確認）");
+      const summary = h.self
+        ? `<span class="settle-total settle-total--self">不用收</span>`
+        : parts.length
+          ? `<span class="settle-total">待付 ${parts.join(" ＋ ")}</span>`
+          : `<span class="settle-total settle-total--done">已付清</span>`;
+      return `
+        <div class="settle-card${h.self ? " settle-card--self" : ""}${isMine ? " is-mine" : ""}">
+          <div class="settle-card__head">
+            <span class="settle-card__name">${h.members.map(personName).join(" ＆ ")}</span>
+            ${summary}
+          </div>
+          ${h.note ? `<div class="settle-card__note">${h.note}</div>` : ""}
+          <ul class="settle-rows">${rows}</ul>
+        </div>`;
+    }).join("");
+
+    const os = st.onsite;
+    if (os) {
+      document.getElementById("settleOnsite").innerHTML = `
+        <div class="settle-card settle-card--onsite">
+          <div class="settle-card__head">
+            <span class="settle-card__name">現場由${os.payer}代付（日幣）</span>
+          </div>
+          <div class="settle-card__note">${os.note}</div>
+          <ul class="settle-rows">
+            ${os.items.map(i => `
+              <li class="settle-row">
+                <span class="settle-row__label">${i.label}<small>${i.total ? "合計" : "合計約"} ${fmtMoney("jpy", i.total || i.perPerson * i.people)}（${i.people} 人）</small></span>
+                <span class="settle-row__amount">每人 ${fmtMoney("jpy", i.perPerson)}</span>
+              </li>`).join("")}
+          </ul>
+        </div>`;
+    }
   }
 
   /* ---------------- 背景飄雪（減少動態時不產生） ---------------- */
@@ -1204,6 +1301,7 @@
       renderChecklist();
       renderItinerary();
       highlightMyExpenseRow();
+      renderSettlement();
     };
   });
 })();

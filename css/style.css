@@ -810,6 +810,8 @@ img, svg { display: block; max-width: 100%; }
 }
 .tag--must { background: var(--coral); }
 .tag--booking { background: var(--yamabuki); }
+.tag--tentative { background: #fff; border-style: dashed; }
+.timeline__activity.is-replaced { text-decoration: line-through; color: #a39d97; }
 .tag--important { background: var(--mizu); }
 .tag--stay { background: var(--wakatake); }
 .tag--meal { background: var(--momo); }
@@ -1135,6 +1137,57 @@ table.expense-table {
 .payment-item__meta { font-size: 0.78rem; color: #6b6560; margin-top: 2px; }
 .payment-item__amount { font-weight: 700; font-size: 1rem; white-space: nowrap; }
 .payment-item__amount.is-pending { color: #a39d97; font-size: 0.8rem; font-weight: 400; }
+
+/* 收款進度 */
+.settle-list { display: flex; flex-direction: column; gap: 12px; }
+.settle-card {
+  background: #fff;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+.settle-card.is-mine { box-shadow: var(--shadow-hard-sm); background: var(--coral-soft); }
+.settle-card--self { background: #f6f2ec; }
+.settle-card--onsite { margin-top: 16px; background: var(--yamabuki-soft); }
+.settle-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.settle-card__name { font-weight: 700; font-size: 1rem; }
+.settle-card__note { font-size: 0.78rem; color: #6b6560; margin-top: 4px; }
+.settle-total { font-weight: 700; font-size: 0.9rem; color: #b5523f; }
+.settle-total--done { color: #4f8a3a; }
+.settle-total--self { color: #8a837c; font-weight: 400; font-size: 0.8rem; }
+.settle-rows { list-style: none; margin: 8px 0 0; padding: 0; }
+.settle-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px dashed #e0d9ce;
+  font-size: 0.85rem;
+}
+.settle-row__label small { display: block; font-size: 0.72rem; color: #8a837c; }
+.settle-row__amount { font-weight: 700; white-space: nowrap; }
+.settle-row__amount { text-align: right; }
+.settle-row__amount small { display: block; font-size: 0.7rem; font-weight: 400; color: #8a837c; }
+.settle-row.is-pending .settle-row__amount { color: #8a837c; font-size: 0.8rem; }
+.settle-row--paid .settle-row__amount { color: #a39d97; text-decoration: line-through; font-weight: 400; }
+.settle-chip {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  white-space: nowrap;
+}
+.settle-chip--paid { background: var(--wakatake); }
+.settle-chip--due { background: var(--coral); }
+.settle-chip--self { background: #fff; color: #8a837c; border-color: #c9c2b8; }
 
 .payer-note {
   margin-top: 14px;

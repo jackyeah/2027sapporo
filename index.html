@@ -1068,6 +1068,7 @@
 
   <div class="finance-tabs">
     <button class="finance-tab is-active" data-finance="expense">金額紀錄</button>
+    <button class="finance-tab" data-finance="settle">收款進度</button>
     <button class="finance-tab" data-finance="payment">繳費紀錄</button>
   </div>
 
@@ -1077,6 +1078,12 @@
       <table class="expense-table" id="expenseTable"></table>
     </div>
     <ul class="expense-footnotes" id="expenseFootnotes"></ul>
+  </div>
+
+  <div class="finance-panel" id="panel-settle">
+    <p class="expense-note">阿緯代墊的項目，各戶付款狀態；金額照原始幣別，不自動換匯。</p>
+    <div class="settle-list" id="settleList"></div>
+    <div class="settle-onsite" id="settleOnsite"></div>
   </div>
 
   <div class="finance-panel" id="panel-payment">
@@ -1098,7 +1105,7 @@
 
 <footer class="site-footer">北海道賞雪 2027 ‧ 行程如有更動請以最新版本為準</footer>
 
-<script src="js/data.js?v=47"></script>
-<script src="js/app.js?v=30"></script>
+<script src="js/data.js?v=54"></script>
+<script src="js/app.js?v=35"></script>
 </body>
 </html>

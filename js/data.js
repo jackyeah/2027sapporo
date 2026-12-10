@@ -186,14 +186,14 @@ const TRIP_DATA = {
             "大通公園／札幌電視塔：電視塔夜景、天橋拍照"
           ]
         },
-        { time: "19:45", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true },
+        { time: "19:45", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "暫定，可從口袋名單改指定其他店；不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true, foodLink: "sapporo", tentative: true, mealLabel: "晚餐（暫定 SHO-RIN 湯咖哩）" },
         {
           time: "21:15",
           place: "薄野街區",
           activity: "看夜景、拍照：薄野十字路口（NIKKA 威士忌大看板）、札幌路面電車、COCONO SUSUKINO、元祖札幌拉麵橫丁、薄野南側霓虹街道",
           highlight: true
         },
-        { time: "22:45~", place: "SEIS（せいす）", activity: "居酒屋：喝酒、續攤", note: "口袋名單裡的狸小路人氣創意日式居酒屋，以北海道新鮮海鮮、釜炊米飯及精選日本酒聞名；<a href=\"https://maps.app.goo.gl/9dPNq4UNr8oBnPWp8\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", foodRef: "sapporo", meal: true }
+        { time: "22:45~", place: "SEIS（せいす）", activity: "居酒屋：喝酒、續攤", note: "暫定，可從口袋名單改指定其他店。口袋名單裡的狸小路人氣創意日式居酒屋，以北海道新鮮海鮮、釜炊米飯及精選日本酒聞名；<a href=\"https://maps.app.goo.gl/9dPNq4UNr8oBnPWp8\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", foodLink: "sapporo", meal: true, tentative: true, mealLabel: "宵夜（暫定 SEIS 居酒屋）" }
       ]
     },
     {
@@ -203,12 +203,12 @@ const TRIP_DATA = {
       scene: "scene-otaru",
       planNote: "這天沒有包車，交通以 JR／巴士為主；札幌雪祭要 2/4-2/11 才開始，不過市區幾個會場的ホワイトイルミネーション（白色燈飾）1 月仍在展出，晚上可以安排過去看",
       items: [
-        { time: "07:30-08:30", place: "札幌市區／小樽", activity: "吃早餐", note: "不在東橫INN吃早餐，改在札幌市區或抵達小樽後再吃；目標搭 09:00 祝津線巴士去水族館，札幌吃的話約 08:15 前要搭上 JR，若在小樽吃則要更早出發", meal: true },
+        { time: "07:30-08:30", place: "札幌市區／小樽", activity: "吃早餐", note: "不在東橫INN吃早餐，改在札幌市區或抵達小樽後再吃；目標搭 09:00 祝津線巴士去水族館，札幌吃的話約 08:15 前要搭上 JR，若在小樽吃則要更早出發；待討論，可參考札幌／小樽美食清單", meal: true, foodLink: ["otaru", "sapporo"], mealLabel: "早餐（札幌市區或小樽）" },
         { type: "transport", transport: "ride", label: "搭 JR 前往「小樽駅」，車程約 35 分鐘" },
         { type: "transport", transport: "ride", label: "轉搭中央巴士前往「小樽水族館」，小樽駅前 3 號乘車處上車，車程約 20-25 分鐘。去程發車（Jorudan 1/8 時刻）：11 祝津線 07:25、08:25、09:00、10:00；10 おたる水族館線 08:40、09:40、10:40；直行 10 號 10:20 起每小時一班。要 10:00 入館建議搭 09:00 祝津線或 09:40 おたる水族館線" },
         { time: "10:00-13:00", place: "小樽水族館", activity: "參觀小樽水族館、看企鵝散步", note: "冬季營業時間 10:00～16:00（最後入館為閉館前 30 分鐘，即 15:30）；企鵝散步每日場次：11:30、12:40、13:30、14:40（共 4 場），這個時段可以看 11:30、12:40 兩場；旅遊網站建議參觀約 2-3 小時，館內有坡度", highlight: true },
         { type: "transport", transport: "ride", label: "搭巴士返回「小樽駅」，車程約 20-25 分鐘。回程發車（Jorudan 1/8 時刻）：12:32、12:50（直行）、13:06、13:32、13:50（直行）、14:06；13:00 離館可搭 13:06 おたる水族館線或 13:32 祝津線" },
-        { time: "13:30-14:30", place: "三角市場", activity: "海鮮市場、海鮮丼", note: "營業時間：市場 6:00-17:00、食堂約 7:00-17:00（各店不同），13:30 去時間沒問題；JR小樽駅旁，以新鮮海膽、帝王蟹及豪華海鮮丼聞名；<a href=\"https://maps.app.goo.gl/7qii2Y9oG7diXLYs6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true },
+        { time: "13:30-14:30", place: "三角市場", activity: "海鮮市場、海鮮丼", note: "暫定，可從口袋名單改指定其他店；營業時間：市場 6:00-17:00、食堂約 7:00-17:00（各店不同），13:30 去時間沒問題；JR小樽駅旁，以新鮮海膽、帝王蟹及豪華海鮮丼聞名；<a href=\"https://maps.app.goo.gl/7qii2Y9oG7diXLYs6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true, foodLink: "otaru", tentative: true, mealLabel: "午餐（暫定 三角市場）" },
         { time: "14:30-16:00", place: "小樽運河", activity: "攝影師拍照＋運河散策", note: "已約攝影師拍照（方案 90 分鐘），三角市場吃完就過去，拍完再慢慢逛小樽；集合地點依攝影師安排。沿岸保留復古石造倉庫，冬季白雪與煤氣燈交織；<a href=\"https://maps.app.goo.gl/ofiSEMWCHacASSAG9\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
         {
           time: "16:00-17:45",
@@ -217,6 +217,7 @@ const TRIP_DATA = {
           note: "堺町通り商店街沿途可順遊以下幾間特色店，純參考不用每間都排，每間的營業時間標在店名後面。⚠️ 提醒：堺町通り的店大多 17:30-18:00 就打烊，ちいかわ、SNOOPY 茶屋 17:30 關門，想去的話拍完照先去；蒸氣鐘在戶外，天黑後也能拍。營業時間可能變動，出發前再查一次；<a href=\"https://maps.app.goo.gl/q23VrpgVncU815dB6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>",
           foodLink: "otaru",
           meal: true,
+          mealLabel: "點心（堺町通り逛街）",
           stops: [
             { name: "ポプラファーム小樽店 哈蜜瓜冰淇淋（10:30-18:30，L.O. 18:00；在出抜小路內）", map: "https://maps.app.goo.gl/YVuM2bcshN9LMxDq9" },
             { name: "オルゴール堂海鳴楼（營業時間未查到，出發前確認）", map: "https://maps.app.goo.gl/JvBhQEPqhR6faEnD7" },
@@ -229,9 +230,9 @@ const TRIP_DATA = {
         { type: "transport", transport: "ride", label: "從小樽駅前 4 號乘車處搭中央巴士 9 天狗山ロープウェイ線上山。上山發車（Jorudan 1/8 時刻）：17:40、18:10、18:40、19:10，建議搭 18:10" },
         { time: "18:30-19:30", place: "天狗山", activity: "搭纜車看夜景", note: "日本新三大夜景之一；冬季上山末班纜車 19:48，下山末班 20:00；為了趕渡海家最後點餐，19:30 前要下山搭巴士；<a href=\"https://maps.app.goo.gl/w6o7pMmhCVdetj3H7\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
         { type: "transport", transport: "ride", label: "搭 9 天狗山ロープウェイ線巴士返回「小樽駅前」。下山發車（Jorudan 1/8 時刻）：19:07、19:37、20:07、20:42、21:17（末班），建議搭 19:37" },
-        { time: "20:00-20:45", place: "らーめん渡海家", activity: "晚餐：拉麵", note: "在 JR 小樽駅附近，不在堺町通り商店街上，所以安排在天狗山下山回到車站後、搭 JR 回札幌前吃；最後點餐 20:30，下山務必搭 19:37 的巴士（20:07 那班到站可能趕不上）。營業時間 11:00-15:00、17:00-21:30（L.O. 20:30），週二公休（各網站資訊不一，出發前建議電話確認 0134-24-6255）；<a href=\"https://maps.app.goo.gl/qFCS4Mm4smRy9jW46\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true },
+        { time: "20:00-20:45", place: "らーめん渡海家", activity: "晚餐：拉麵", note: "暫定，可從口袋名單改指定其他店；在 JR 小樽駅附近，不在堺町通り商店街上，所以安排在天狗山下山回到車站後、搭 JR 回札幌前吃；最後點餐 20:30，下山務必搭 19:37 的巴士（20:07 那班到站可能趕不上）。營業時間 11:00-15:00、17:00-21:30（L.O. 20:30），週二公休（各網站資訊不一，出發前建議電話確認 0134-24-6255）；<a href=\"https://maps.app.goo.gl/qFCS4Mm4smRy9jW46\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true, foodLink: "otaru", tentative: true, mealLabel: "晚餐（暫定 渡海家）" },
         { type: "transport", transport: "ride", label: "搭 JR 返回「札幌駅」，車程約 35 分鐘（小樽末班車 23:08，時間很寬裕）" },
-        { time: "21:45~", place: "札幌市區", activity: "自由活動", note: "回到札幌後沒有安排行程，可自由逛薄野、看ホワイトイルミネーション（白色燈飾）或回飯店休息" }
+        { time: "21:45~", place: "札幌市區", activity: "自由活動＋宵夜", note: "回到札幌後沒有安排行程，可自由逛薄野、看ホワイトイルミネーション（白色燈飾）或回飯店休息；宵夜待討論，可參考美食清單", meal: true, foodLink: "sapporo", mealLabel: "宵夜（札幌）" }
       ]
     },
     {
@@ -241,7 +242,7 @@ const TRIP_DATA = {
       scene: "scene-flight-home",
       items: [
         { time: "9:00", place: "東橫INN 北海道札幌站南口", activity: "Check out", stay: true },
-        { time: "9:30", place: "", activity: "吃早餐", meal: true },
+        { time: "9:30", place: "札幌市區", activity: "吃早餐", note: "待討論，可參考美食清單", meal: true, foodLink: "sapporo", mealLabel: "早餐" },
         { type: "transport", transport: "ride", label: "搭 JR 快速 Airport 前往「新千歲機場」，車程約 40 分鐘（非包車，當天沒有包車費用）" },
         { time: "12:00", place: "新千歲機場", activity: "多留一小時提前抵達，買伴手禮、逛機場" },
         { time: "12:30", place: "新千歲機場 國內線航廈 4F", activity: "雪初音 SNOWMIKU SKY TOWN", note: "宣傳北海道觀光大使「雪未來（初音未來）」的精品店＋博物館；從國際線航廈走過去約 10 分鐘", people: ["yunting"] },
@@ -495,17 +496,50 @@ const TRIP_DATA = {
     { name: "思旻", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "¥19,400", charter: "¥29,429" }
   ],
   expenseFootnotes: [
-    "教練：訂金 $25,200／尾款 ¥224,000",
-    "雪具租借：¥25,020 為雪板、雪鞋、安全帽（阿緯、云婷雪衣雪褲自備）；¥39,060 為雪板、雪鞋、安全帽、雪衣、雪褲全套，已付款 $52,742",
+    "教練：訂金 $25,200（每人 $3,600，約 ¥17,200）已由阿緯先付；尾款 ¥224,000（每人 ¥32,000）現場用日幣付，預計由鋒瑋代付，1/9 再統一跟大家結",
+    "雪具租借：¥25,020 為雪板、雪鞋、安全帽（阿緯、云婷雪衣雪褲自備）；¥39,060 為雪板、雪鞋、安全帽、雪衣、雪褲全套，已付款 $52,742；每人分攤合計 $53,533，差額 $791 為刷卡手續費",
     "1/2 洞爺湖畔亭 ／ 1/3 Mahoroba：agoda 12 月會付款",
     "Bestdayever：已付清給店家",
-    "東橫INN ／ 包車：現場付款"
+    "東橫INN：各自現場付款",
+    "包車：現場用日幣付，預計由鋒瑋代付，1/9 再統一跟大家結"
   ],
+
+  // 收款進度：阿緯代墊的項目，跟每一戶收錢的狀態。
+  // items.amounts 是每人金額：all 為預設，個別人的 id 可覆寫；twd/jpy 有哪個填哪個。
+  // households.paid 列出已經給阿緯的 item key；self: true 代表阿緯自己這戶，列出但不收。
+  settlement: {
+    collector: "阿緯",
+    // 阿緯一律用台幣（含手續費）跟大家收；payIn: "jpy" 的戶把台幣金額用這個匯率換成日幣。
+    // twdPerJpy = 1 日圓兌多少台幣（例如 0.21）；還沒定就填 null。twd: null 代表台幣金額還沒確定。
+    twdPerJpy: null,
+    items: [
+      { key: "coachDeposit", label: "教練訂金", amounts: { all: { twd: 3600, jpy: 17200 } } },
+      { key: "gearSet", label: "雪具租借", note: "台幣金額含刷卡手續費", amounts: { all: { twd: 8523, jpy: 39060 }, awei: { twd: 5459, jpy: 25020 }, yunting: { twd: 5459, jpy: 25020 } } },
+      { key: "cabin", label: "1/4-1/6 小木屋 Bestdayever", amounts: { all: { twd: 7500 } } },
+      { key: "hotel1", label: "1/2 洞爺湖畔亭", amounts: { all: { twd: null, jpy: 28467 } }, note: "agoda 刷卡含手續費，12/14 確認台幣金額" },
+      { key: "hotel2", label: "1/3 Mahoroba", amounts: { all: { twd: null, jpy: 17604 } }, note: "agoda 刷卡含手續費，12/14 確認台幣金額" }
+    ],
+    households: [
+      { members: ["fengwei", "haidi"], payIn: "jpy", paid: ["cabin"], note: "夫妻一起算；鋒瑋在日本工作，1/2 見面時用日幣把阿緯代墊的一次付清（不跟現場代付的錢互抵）；金額是台幣收款金額（含手續費）依匯率換算成日幣" },
+      { members: ["zhiyang", "shengzhao"], paid: ["coachDeposit", "gearSet", "cabin"], note: "兩人一起算" },
+      { members: ["simin"], paid: ["coachDeposit", "gearSet", "cabin"] },
+      { members: ["awei", "yunting"], self: true, note: "阿緯、云婷這戶只列出金額，不用收" }
+    ],
+    // 現場由鋒瑋用日幣代付，回來後大家再跟他結
+    onsite: {
+      payer: "鋒瑋",
+      items: [
+        { label: "包車", perPerson: 29429, people: 7 },
+        { label: "教練尾款", perPerson: 32000, people: 7, total: 224000 }
+      ],
+      note: "旅途中由鋒瑋用日幣先付，1/9 再統一跟大家結（阿緯、云婷也一樣）；東橫INN 各自現場付"
+    }
+  },
 
   // 繳費紀錄：主揪代墊項目（原始表單目前只有分類，金額陸續補登）
   payments: [
     { category: "滑雪教練課訂金", amount: "$25,200", payer: "主揪", date: "", note: "" },
-    { category: "小木屋住宿", amount: "¥52,500", payer: "主揪", date: "", note: "" },
+    { category: "小木屋住宿", amount: "$52,500", payer: "主揪", date: "", note: "" },
     { category: "雪具租借", amount: "$52,742", payer: "主揪", date: "", note: "" }
   ]
 };
