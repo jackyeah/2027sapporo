@@ -857,7 +857,7 @@
       return;
     }
 
-    wrap.innerHTML = region.groups.map(group => `
+    wrap.innerHTML = (region.note ? `<p class="food-region-note">${region.note}</p>` : "") + region.groups.map(group => `
       <div class="food-group">
         <div class="food-group__title">
           <span class="food-group__dot food-group__dot--${group.color}"></span>${group.category}
@@ -870,8 +870,9 @@
                 ${buildFoodMapLinks(it)}
               </div>
               <div class="food-card__desc">${it.desc}</div>
+              ${buildFoodHoursHtml(it)}
               ${buildHeartHtml(foodItemId(region.id, group.category, it.name))}
-              ${buildFoodAssignHtml(region.id, foodItemId(region.id, group.category, it.name), escapeHtml(it.name))}
+              ${buildFoodAssignHtml(region.id, foodItemId(region.id, group.category, it.name), escapeHtml(it.name), it)}
             </div>
           `).join("")}
         </div>
@@ -972,7 +973,45 @@
     return `${slot.dayDate}(${slot.weekday}) ${planPart}${slot.time ? slot.time + " " : ""}${where}`;
   }
 
-  function buildFoodAssignHtml(regionId, itemId, itemName) {
+  /* 營業時間：hours 是 "11:00-15:00, 17:00-21:00" 這種字串，closed 是公休的星期（"一"…"日"），
+     用來判斷能不能指定到某一餐；沒有 hours 的店一律視為可以指定 */
+  const toMin = (h, m) => Number(h) * 60 + Number(m);
+  function parseHourRanges(str) {
+    const out = [];
+    String(str || "").replace(/(\d{1,2}):(\d{2})\s*[-~～]\s*(\d{1,2}):(\d{2})/g, (_, h1, m1, h2, m2) => {
+      const a = toMin(h1, m1);
+      let b = toMin(h2, m2);
+      if (b <= a) b += 24 * 60; // 營業到半夜
+      out.push([a, b]);
+    });
+    return out;
+  }
+  function slotTimeRange(time) {
+    const m = String(time || "").match(/(\d{1,2}):(\d{2})(?:\s*-\s*(\d{1,2}):(\d{2}))?/);
+    if (!m) return null;
+    const start = toMin(m[1], m[2]);
+    return [start, m[3] ? toMin(m[3], m[4]) : start + 60];
+  }
+  // 回傳 null 代表可以指定，否則回傳不能指定的原因
+  function foodSlotBlockReason(it, slot) {
+    if (!it || !it.hours) return null;
+    if ((it.closed || []).includes(slot.weekday)) return "公休";
+    const ranges = parseHourRanges(it.hours);
+    const sr = slotTimeRange(slot.time);
+    if (!ranges.length || !sr) return null;
+    const [s, e] = sr;
+    return ranges.some(([a, b]) => s < b && e > a) ? null : "未營業";
+  }
+  function buildFoodHoursHtml(it) {
+    if (!it.hours && !it.hoursNote) return "";
+    const parts = [];
+    if (it.hours) parts.push(it.hours);
+    if (it.closed && it.closed.length) parts.push(`週${it.closed.join("、")}公休`);
+    if (it.hoursNote) parts.push(it.hoursNote);
+    return `<div class="food-card__hours"><svg><use href="#icon-clock"/></svg>${parts.join("｜")}</div>`;
+  }
+
+  function buildFoodAssignHtml(regionId, itemId, itemName, it) {
     const slots = getAllMealSlots().filter(s => s.regionIds.includes(regionId));
     if (!slots.length) return "";
     const assignedSlotKey = findSlotKeyForItem(itemId);
@@ -981,7 +1020,11 @@
         <svg><use href="#icon-food"/></svg>
         <select class="food-card__assign-select" data-item-id="${itemId}" data-item-name="${itemName}">
           <option value="">指定到哪一餐…</option>
-          ${slots.map(s => `<option value="${s.key}"${assignedSlotKey === s.key ? " selected" : ""}>${mealSlotLabel(s)}</option>`).join("")}
+          ${slots.map(s => {
+            const reason = foodSlotBlockReason(it, s);
+            const selected = assignedSlotKey === s.key;
+            return `<option value="${s.key}"${selected ? " selected" : ""}${reason && !selected ? " disabled" : ""}>${mealSlotLabel(s)}${reason ? `（${reason}）` : ""}</option>`;
+          }).join("")}
         </select>
       </div>
     `;

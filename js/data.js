@@ -91,7 +91,7 @@ const TRIP_DATA = {
         { time: "10:00-11:00", place: "洞爺湖", activity: "湖畔散步，依序逛：", stops: ["遠眺羊蹄山", "洞爺湖八景", "汽船棧橋", "湖底軌道", "小商店街"] },
         { type: "transport", transport: "charter", label: "包車前往「登別」，車程 1.5 小時（單程接送 ¥40,000）" },
         { time: "12:30", place: "Mahoroba", activity: "放行李" },
-        { time: "13:00", place: "溫泉市場", activity: "閻魔炒麵（使用北海道小麥平打麵、特製醬汁與當地海鮮快炒）；登別硫磺泉溫泉蛋、蒸蛤蠣、炸牡蠣", meal: true },
+        { time: "13:00", place: "溫泉市場", activity: "閻魔炒麵（使用北海道小麥平打麵、特製醬汁與當地海鮮快炒）；登別硫磺泉溫泉蛋、蒸蛤蠣、炸牡蠣", note: "⚠️ 提醒：無法預約，只能現場排隊，可以視人潮情況決定要吃這間還是別間", meal: true },
         { time: "14:30-16:00", place: "地獄谷", activity: "拍照、看景", note: "1/3 日落約 16:15，提早到 14:30 開始才拍得到天亮的地獄谷；冬季步道積雪結冰，建議大家帶冰爪", highlight: true },
         { time: "16:00-17:30", place: "登別溫泉街", activity: "逛街，依序走：", note: "閻魔堂「地獄の審判」機關表演場次 10:00、11:00、13:00、15:00、17:00、20:00、21:00，這段可以看 17:00 那場；天候不佳可能停演，出發前看一下官網公告", stops: ["貴泉堂本店（鬼怪紀念品）", "玉川本店（老字號伴手禮）", "閻魔堂（閻魔王機關表演）"] },
         { time: "17:30", place: "Mahoroba", activity: "Check in", stay: true },
@@ -186,7 +186,7 @@ const TRIP_DATA = {
             "大通公園／札幌電視塔：電視塔夜景、天橋拍照"
           ]
         },
-        { time: "19:45", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "暫定，可從口袋名單改指定其他店；不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true, foodLink: "sapporo", tentative: true, mealLabel: "晚餐（暫定 SHO-RIN 湯咖哩）" },
+        { time: "19:45", place: "SHO-RIN 薄野本店", activity: "湯咖哩", note: "暫定，可從口袋名單改指定其他店；晚上 17:00 開到 03:00（週日到 01:00），湯賣完就收；不定休，且湯售完即打烊，建議事先訂位", needsBooking: true, meal: true, foodLink: "sapporo", tentative: true, mealLabel: "晚餐（暫定 SHO-RIN 湯咖哩）" },
         {
           time: "21:15",
           place: "薄野街區",
@@ -256,42 +256,43 @@ const TRIP_DATA = {
     regions: [
       {
         id: "furano",
+        note: "富良野很多店年末年始會休到 1/5 左右，1/4、1/5 想去的店記得先打電話確認有沒有開。營業時間是網路上查到的資料，以店家當天公告為準。",
         label: "富良野",
         groups: [
           {
             category: "咖哩",
             color: "yamabuki",
             items: [
-              { name: "湯咖哩 Furanoya", desc: "到北海道一定要吃的名物，富良野市區裡非常有名的店，口味不輸札幌大城市。口味很多，不知道要點什麼的話，通常雞肉湯咖哩最受歡迎。", map: "https://maps.app.goo.gl/k4GgGoMpkGgV1XuGA" },
-              { name: "SURYA印度咖哩", desc: "尼泊爾式咖哩，搭配 nam 餅皮。如果你沒在日本吃過印度咖哩，一定要來試試，店員都是尼泊爾當地人，口味非常道地，nam 都是現烤出來的，讓人想一吃再吃。", map: "https://maps.app.goo.gl/KWjoRYeigjkb8B1v6" },
-              { name: "唯我獨尊", desc: "可以說是富良野最有名的咖哩店，牛舌咖哩非常特別，不知道要點什麼的話就點什麼都有的綜合咖哩吧～～", map: "https://maps.app.goo.gl/oWtaY8jx8ssffsnY6" }
+              { name: "湯咖哩 Furanoya", desc: "到北海道一定要吃的名物，富良野市區裡非常有名的店，口味不輸札幌大城市。口味很多，不知道要點什麼的話，通常雞肉湯咖哩最受歡迎。", map: "https://maps.app.goo.gl/k4GgGoMpkGgV1XuGA", hours: "11:30-21:00", hoursNote: "L.O. 20:00（食べログ寫到 20:00）；不定休，常大排長龍" },
+              { name: "SURYA印度咖哩", desc: "尼泊爾式咖哩，搭配 nam 餅皮。如果你沒在日本吃過印度咖哩，一定要來試試，店員都是尼泊爾當地人，口味非常道地，nam 都是現烤出來的，讓人想一吃再吃。", map: "https://maps.app.goo.gl/KWjoRYeigjkb8B1v6", hours: "11:00-21:00", hoursNote: "L.O. 20:30；沒有固定公休" },
+              { name: "唯我獨尊", desc: "可以說是富良野最有名的咖哩店，牛舌咖哩非常特別，不知道要點什麼的話就點什麼都有的綜合咖哩吧～～", map: "https://maps.app.goo.gl/oWtaY8jx8ssffsnY6", hours: "11:00-15:00, 17:00-20:00", closed: ["一", "五", "六", "日"], hoursNote: "食べログ目前寫只開週二～四；舊資料是 11:00-21:00、週一公休，資訊不一，建議電話確認 0167-23-4784" }
             ]
           },
           {
             category: "燒烤・鐵板燒",
             color: "coral",
             items: [
-              { name: "てっぱん・お好み焼き まさ屋", desc: "富良野人氣鐵板燒店，簡單的英文也能電話訂位，最有名的是火焰豬肉，上菜時全場都會安靜，非常熱鬧且戲劇化的上菜～", map: "https://maps.app.goo.gl/jQr4vXFanVDp8Wzh7" },
-              { name: "忍火 燒肉店", desc: "市區燒肉最推的一家，店家有會講英文的服務人員，點餐可以用 iPad，來到日本當然一定要吃一餐要吃燒肉啦！", map: "https://maps.app.goo.gl/MFPjiWgmzJE2ZTEU7" }
+              { name: "てっぱん・お好み焼き まさ屋", desc: "富良野人氣鐵板燒店，簡單的英文也能電話訂位，最有名的是火焰豬肉，上菜時全場都會安靜，非常熱鬧且戲劇化的上菜～", map: "https://maps.app.goo.gl/jQr4vXFanVDp8Wzh7", hours: "11:30-15:00, 17:00-21:00", closed: ["四"], hoursNote: "L.O. 14:30／20:30；冬季訂位可能一個月前就滿" },
+              { name: "忍火 燒肉店", desc: "市區燒肉最推的一家，店家有會講英文的服務人員，點餐可以用 iPad，來到日本當然一定要吃一餐要吃燒肉啦！", map: "https://maps.app.goo.gl/MFPjiWgmzJE2ZTEU7", hours: "16:30-22:00", closed: ["二"], hoursNote: "官網寫午餐暫停到 2027 春天，1 月只有晚餐；L.O. 21:30" }
             ]
           },
           {
             category: "義式・麵食",
             color: "mizu",
             items: [
-              { name: "Rincontro", desc: "富良野最好吃的義大利麵，曾經上過米其林指南推薦，對義大利麵的麵體一點都不馬虎，小小的店就有十幾種不同的義大利麵體種類，座位很少，最好需要訂位。店裡常常放著義大利文的廣播，配上道地的食物，彷彿一秒飛到義大利～", map: "https://maps.app.goo.gl/ptWwPKQc7c2fq77M9" },
-              { name: "ピザ製作所ZIZI", desc: "小小的房子，充滿義大利跟家的味道。老闆是一對和藹可親的老夫妻，老爺爺真的是特地去義大利學回來的手藝～", map: "https://maps.app.goo.gl/qd3t7uCBjyim2ecC7" },
-              { name: "支那虎", desc: "我最愛的拉麵店，離開富良野太久就會想念的味道，就像台灣的滷肉飯一樣，每次我都點沾麵加でべそ飯，真是一絕！", map: "https://maps.app.goo.gl/XpdVkYXKzjbmYCjL9" }
+              { name: "Rincontro", desc: "富良野最好吃的義大利麵，曾經上過米其林指南推薦，對義大利麵的麵體一點都不馬虎，小小的店就有十幾種不同的義大利麵體種類，座位很少，最好需要訂位。店裡常常放著義大利文的廣播，配上道地的食物，彷彿一秒飛到義大利～", map: "https://maps.app.goo.gl/ptWwPKQc7c2fq77M9", hours: "11:00-13:30, 18:00-20:00", closed: ["一"], hoursNote: "L.O. 13:00／19:30；座位少，建議訂位" },
+              { name: "ピザ製作所ZIZI", desc: "小小的房子，充滿義大利跟家的味道。老闆是一對和藹可親的老夫妻，老爺爺真的是特地去義大利學回來的手藝～", map: "https://maps.app.goo.gl/qd3t7uCBjyim2ecC7", hours: "11:30-14:00, 18:00-22:00", closed: ["四"], hoursNote: "L.O. 21:30；週六日 11:30-21:00；冬季時間未確認" },
+              { name: "支那虎", desc: "我最愛的拉麵店，離開富良野太久就會想念的味道，就像台灣的滷肉飯一樣，每次我都點沾麵加でべそ飯，真是一絕！", map: "https://maps.app.goo.gl/XpdVkYXKzjbmYCjL9", hours: "11:00-14:30, 17:00-20:00", closed: ["一"], hoursNote: "另有不定休；湯賣完提早打烊；只收現金" }
             ]
           },
           {
             category: "在地美食・市集",
             color: "wakatake",
             items: [
-              { name: "市場食堂", desc: "應該是我在富良野生活，一年吃過最多次的餐廳，每次想不到吃什麼就去吃市場食堂，滑完雪雪場餐廳人擠人，也是去吃市場食堂後再回家，它就是市場旁附設的餐廳，觀光客不太會去吃，但是備受當地人喜愛。平民美食，CP值高到破表！", map: "https://maps.app.goo.gl/jwhG4XCUsVxKWGGH7" },
-              { name: "迴轉壽司店 トピカル", desc: "不可思議的迴轉壽司，富良野身處內陸，但是竟然有 CP 值這麼高又新鮮的店，但這家要提早排隊，非常多人。", map: "https://maps.app.goo.gl/jsn6AphzVDqaU76A6" },
-              { name: "富良野農夫市集 フラノマルシェ", desc: "有點像集合商店的地方，裡面有小餐廳也有蠻多在地商品可以逛，沒有訂位的時候，可以來這邊吃吃喝喝順便小逛一下～", map: "https://maps.app.goo.gl/M5jro6Dr3wjPwXse7" },
-              { name: "地方料理居酒屋 Kumagera", desc: "超級人氣店家，也上過米其林推薦，最好需要預約，其中生牛肉丼是必吃的招牌，山賊鍋也是這邊的名物！", map: "https://maps.app.goo.gl/FgW1NBe6eGYXQqqw8" }
+              { name: "市場食堂", desc: "應該是我在富良野生活，一年吃過最多次的餐廳，每次想不到吃什麼就去吃市場食堂，滑完雪雪場餐廳人擠人，也是去吃市場食堂後再回家，它就是市場旁附設的餐廳，觀光客不太會去吃，但是備受當地人喜愛。平民美食，CP值高到破表！", map: "https://maps.app.goo.gl/jwhG4XCUsVxKWGGH7", hours: "11:00-15:00", hoursNote: "週五～日到 20:00；不定休；網路資訊不一，可能已改名「市場定食」，出發前確認有營業" },
+              { name: "迴轉壽司店 トピカル", desc: "不可思議的迴轉壽司，富良野身處內陸，但是竟然有 CP 值這麼高又新鮮的店，但這家要提早排隊，非常多人。", map: "https://maps.app.goo.gl/jsn6AphzVDqaU76A6", hours: "11:00-21:00", hoursNote: "不定休；人很多要提早排隊" },
+              { name: "富良野農夫市集 フラノマルシェ", desc: "有點像集合商店的地方，裡面有小餐廳也有蠻多在地商品可以逛，沒有訂位的時候，可以來這邊吃吃喝喝順便小逛一下～", map: "https://maps.app.goo.gl/M5jro6Dr3wjPwXse7", hours: "10:00-18:00", hoursNote: "12/31、1/1 休；裡面各店公休日不同" },
+              { name: "地方料理居酒屋 Kumagera", desc: "超級人氣店家，也上過米其林推薦，最好需要預約，其中生牛肉丼是必吃的招牌，山賊鍋也是這邊的名物！", map: "https://maps.app.goo.gl/FgW1NBe6eGYXQqqw8", hours: "11:30-21:30", closed: ["三"], hoursNote: "L.O. 21:00；年末年始不接受訂位" }
             ]
           },
           {
@@ -306,78 +307,81 @@ const TRIP_DATA = {
       },
       {
         id: "sapporo",
+        note: "營業時間是網路上查到的資料，以店家當天公告為準。",
         label: "札幌/薄野",
         groups: [
           {
             category: "成吉思汗烤肉",
             color: "coral",
             items: [
-              { name: "成吉思汗だるま 5・5店", desc: "以北海道特色的成吉思汗烤羊肉聞名。使用傳統炭火鐵鍋燒烤鮮嫩羊肉，搭配洋蔥、青蔥及特製醬汁，香氣十足。", map: "https://maps.app.goo.gl/XzVD7YqBNs5LfoXv6" }
+              { name: "成吉思汗だるま 5・5店", desc: "以北海道特色的成吉思汗烤羊肉聞名。使用傳統炭火鐵鍋燒烤鮮嫩羊肉，搭配洋蔥、青蔥及特製醬汁，香氣十足。", map: "https://maps.app.goo.gl/XzVD7YqBNs5LfoXv6", hours: "17:00-05:00", hoursNote: "L.O. 04:30；無休（12/31-1/2 休）" }
             ]
           },
           {
             category: "湯咖哩",
             color: "yamabuki",
             items: [
-              { name: "Suage+ 湯咖喱", desc: "札幌人氣湯咖哩名店，以濃郁香料湯頭、鮮嫩雞腿及大塊北海道蔬菜聞名，食材多以串燒呈現，風味獨特。", map: "https://maps.app.goo.gl/DgxiPQksP27AhhUt6" },
-              { name: "CURRY YA! CONG", desc: "札幌人氣咖哩餐廳，以香濃咖哩醬汁與豐富配料聞名，口味濃郁有層次，是札幌值得品嚐的特色美食。", map: "https://maps.app.goo.gl/G95wMRDiLhQbikmS6" }
+              { name: "Suage+ 湯咖喱", desc: "札幌人氣湯咖哩名店，以濃郁香料湯頭、鮮嫩雞腿及大塊北海道蔬菜聞名，食材多以串燒呈現，風味獨特。", map: "https://maps.app.goo.gl/DgxiPQksP27AhhUt6", hours: "11:30-21:00", hoursNote: "L.O. 20:30；週一、週四到 20:30；無休" },
+              { name: "CURRY YA! CONG", desc: "札幌人氣咖哩餐廳，以香濃咖哩醬汁與豐富配料聞名，口味濃郁有層次，是札幌值得品嚐的特色美食。", map: "https://maps.app.goo.gl/G95wMRDiLhQbikmS6", hours: "11:30-15:00", closed: ["三"], hoursNote: "只有午餐，賣完就收；店在南 16 条，離薄野有段距離" }
             ]
           },
           {
             category: "拉麵",
             color: "wakatake",
             items: [
-              { name: "麺屋雪風 すすきの本店", desc: "札幌人氣拉麵名店，以濃厚味噌湯頭搭配香氣十足的炒香蔬菜聞名，麵條Q彈有嚼勁，是薄野必吃的拉麵之一。", map: "https://maps.app.goo.gl/MrwrUd8TSxFsj23d6" },
-              { name: "札幌沾麵 風來堂", desc: "札幌人氣沾麵名店，以濃郁味噌湯頭搭配魚介豚骨高湯聞名，粗麵Q彈有嚼勁，香氣濃厚，是拉麵愛好者的熱門選擇。", map: "https://maps.app.goo.gl/rCPvZ5opHuWtDhdH7" }
+              { name: "麺屋雪風 すすきの本店", desc: "札幌人氣拉麵名店，以濃厚味噌湯頭搭配香氣十足的炒香蔬菜聞名，麵條Q彈有嚼勁，是薄野必吃的拉麵之一。", map: "https://maps.app.goo.gl/MrwrUd8TSxFsj23d6", hours: "11:00-14:30, 18:00-03:00", hoursNote: "週五、六晚上到 04:00；L.O. 閉店前 30 分；午餐時段各網站不一" },
+              { name: "札幌沾麵 風來堂", desc: "札幌人氣沾麵名店，以濃郁味噌湯頭搭配魚介豚骨高湯聞名，粗麵Q彈有嚼勁，香氣濃厚，是拉麵愛好者的熱門選擇。", map: "https://maps.app.goo.gl/rCPvZ5opHuWtDhdH7", hours: "11:00-15:00, 17:00-20:30", hoursNote: "不定休（約每月 1 次）；地圖這間是豐平本店（學園前），不在薄野；薄野 COCONO SUSUKINO 4F 分店 11:00-24:00" },
+              { name: "札幌ラーメン 葉隠", desc: "薄野的味噌拉麵專門店，招牌「ネオ味噌ラーメン」用三種味噌調成微辣湯頭，搭配 100% 北海道小麥熟成捲麵和低溫雞叉燒。只有 12 個吧檯座位、不能訂位，晚上 6-8 點去比較不用排；營業到清晨，很適合當宵夜。", map: "https://www.google.com/maps/search/?api=1&query=%E6%9C%AD%E5%B9%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E8%91%89%E9%9A%A0%20%E5%8D%976%E6%9D%A1%E8%A5%BF5", hours: "18:00-06:00", hoursNote: "L.O. 05:30；沒有固定公休；南 6 条西 5，薄野站步行約 5 分鐘；可刷卡、PayPay" }
             ]
           },
           {
             category: "甜點・伴手禮",
             color: "mizu",
             items: [
-              { name: "札幌農学校 JR札幌駅店", desc: "位於JR札幌站內的人氣甜點店，以北海道牛奶餅乾及現烤起司蛋糕聞名，奶香濃郁，是旅客購買伴手禮的熱門選擇。", map: "https://maps.app.goo.gl/izNqSY2Btpa2oswR8" }
+              { name: "札幌農学校 JR札幌駅店", desc: "位於JR札幌站內的人氣甜點店，以北海道牛奶餅乾及現烤起司蛋糕聞名，奶香濃郁，是旅客購買伴手禮的熱門選擇。", map: "https://maps.app.goo.gl/izNqSY2Btpa2oswR8", hours: "9:00-21:00", hoursNote: "無休" }
             ]
           },
           {
             category: "輕食・三明治",
             color: "neutral",
             items: [
-              { name: "Saera 咖啡與三明治店（珈琲とサンドイッチの店 さえら）", desc: "札幌人氣老字號三明治專賣店，以帝王蟹沙拉三明治與鮮奶油水果三明治聞名，口感鬆軟、餡料豐富，是大通站附近的排隊美食。10:00 開門，可以當早餐吃。", map: "https://maps.app.goo.gl/R6dJT4boWjnrsJZy7" }
+              { name: "Saera 咖啡與三明治店（珈琲とサンドイッチの店 さえら）", desc: "札幌人氣老字號三明治專賣店，以帝王蟹沙拉三明治與鮮奶油水果三明治聞名，口感鬆軟、餡料豐富，是大通站附近的排隊美食。10:00 開門，可以當早餐吃。", map: "https://maps.app.goo.gl/R6dJT4boWjnrsJZy7", hours: "10:00-18:00", closed: ["三"] }
             ]
           },
           {
             category: "居酒屋",
             color: "coral",
             items: [
-              { name: "SEIS（せいす）", desc: "札幌狸小路的人氣創意日式居酒屋，以北海道新鮮海鮮、釜炊米飯及精選日本酒聞名，料理精緻，氣氛熱鬧。", map: "https://maps.app.goo.gl/9dPNq4UNr8oBnPWp8" }
+              { name: "SEIS（せいす）", desc: "札幌狸小路的人氣創意日式居酒屋，以北海道新鮮海鮮、釜炊米飯及精選日本酒聞名，料理精緻，氣氛熱鬧。", map: "https://maps.app.goo.gl/9dPNq4UNr8oBnPWp8", hours: "15:00-01:00", closed: ["二"], hoursNote: "L.O. 24:00；週六可能 11:45 就開；週日到 23:00" }
             ]
           }
         ]
       },
       {
         id: "otaru",
+        note: "營業時間是網路上查到的資料，以店家當天公告為準。",
         label: "小樽",
         groups: [
           {
             category: "海鮮・市場",
             color: "coral",
             items: [
-              { name: "三角市場", desc: "位於JR小樽站旁的傳統海鮮市場，以新鮮海膽、帝王蟹及豪華海鮮丼聞名，是品嚐北海道海鮮美食的熱門景點。", map: "https://maps.app.goo.gl/7qii2Y9oG7diXLYs6" }
+              { name: "三角市場", desc: "位於JR小樽站旁的傳統海鮮市場，以新鮮海膽、帝王蟹及豪華海鮮丼聞名，是品嚐北海道海鮮美食的熱門景點。", map: "https://maps.app.goo.gl/7qii2Y9oG7diXLYs6", hours: "6:00-17:00", hoursNote: "食堂約 7:00 起，各店不同；1/1 休" }
             ]
           },
           {
             category: "拉麵",
             color: "wakatake",
             items: [
-              { name: "渡海家", desc: "小樽人氣拉麵店，以清爽鮮美的湯頭、細緻麵條及香嫩叉燒聞名，風味層次豐富，是當地特色拉麵名店。", map: "https://maps.app.goo.gl/qFCS4Mm4smRy9jW46" }
+              { name: "渡海家", desc: "小樽人氣拉麵店，以清爽鮮美的湯頭、細緻麵條及香嫩叉燒聞名，風味層次豐富，是當地特色拉麵名店。", map: "https://maps.app.goo.gl/qFCS4Mm4smRy9jW46", hours: "11:00-15:00, 17:00-21:30", closed: ["二"], hoursNote: "L.O. 20:30；各網站資訊不一，建議電話確認 0134-24-6255" }
             ]
           },
           {
             category: "甜點・主題商店",
             color: "mizu",
             items: [
-              { name: "ポプラファーム小樽店 哈蜜瓜冰淇淋", desc: "北海道人氣哈密瓜甜點店，以香甜多汁的哈密瓜搭配濃郁牛奶霜淇淋聞名，造型吸睛，是小樽熱門打卡美食。", map: "https://maps.app.goo.gl/YVuM2bcshN9LMxDq9" },
-              { name: "SNOOPY茶屋 小樽店", desc: "以史努比為主題的特色商店，販售可愛限定周邊、甜點及伴手禮，融合日式風格與療癒氛圍，是粉絲必訪景點。", map: "https://maps.app.goo.gl/UD2HqVktEy7HnJVc9" }
+              { name: "ポプラファーム小樽店 哈蜜瓜冰淇淋", desc: "北海道人氣哈密瓜甜點店，以香甜多汁的哈密瓜搭配濃郁牛奶霜淇淋聞名，造型吸睛，是小樽熱門打卡美食。", map: "https://maps.app.goo.gl/YVuM2bcshN9LMxDq9", hours: "10:30-18:30", hoursNote: "L.O. 18:00；不定休" },
+              { name: "SNOOPY茶屋 小樽店", desc: "以史努比為主題的特色商店，販售可愛限定周邊、甜點及伴手禮，融合日式風格與療癒氛圍，是粉絲必訪景點。", map: "https://maps.app.goo.gl/UD2HqVktEy7HnJVc9", hours: "9:30-17:30", hoursNote: "外帶到 17:00；無休" }
             ]
           }
         ]

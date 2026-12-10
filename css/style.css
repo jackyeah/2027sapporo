@@ -935,6 +935,25 @@ img, svg { display: block; max-width: 100%; }
   line-height: 1.5;
   color: #4a4542;
 }
+.food-region-note {
+  font-size: 0.78rem;
+  color: #6b6560;
+  background: var(--yamabuki-soft);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin: 0 0 14px;
+}
+.food-card__hours {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: #6b6560;
+  line-height: 1.45;
+}
+.food-card__hours svg { width: 13px; height: 13px; flex-shrink: 0; margin-top: 2px; }
 .food-card__maps {
   display: flex;
   gap: 4px;
