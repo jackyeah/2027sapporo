@@ -171,7 +171,7 @@ const TRIP_DATA = {
         { type: "transport", transport: "charter", label: "同一台包車前往「YUMA（遊馬）」，車程約 5-10 分鐘，行李留在車上" },
         { time: "14:30-15:15", place: "YUMA（遊馬）", activity: "體驗狗狗拉雪橇", note: "狗雪橇冬季營業 9:00-15:00（旅遊網站資料），體驗約 20-30 分鐘（含說明），所以要在 15:00 前開始；預約時順便確認最晚幾點可以開始；需事先電話預約 0167-23-5110", highlight: true, needsBooking: true },
         { type: "transport", transport: "charter", label: "同一台包車直接前往「東橫INN 北海道札幌站南口」，車程約 2 小時" },
-        { time: "17:15", place: "東橫INN 北海道札幌站南口", activity: "Check in", stay: true },
+        { time: "17:15", place: "東橫INN 北海道札幌站南口", activity: "Check in", note: "⚠️ 提醒：東橫INN 是現場付款，Check in 時各房自己付。1/7、1/8 兩晚合計每間費用：雙人房 ¥27,610（阿緯＆云婷、致養＆陞埜、鋒瑋＆海蒂），思旻單人房 ¥19,400", stay: true },
         {
           time: "17:45-19:45",
           place: "狸小路／大通一帶",
@@ -491,18 +491,18 @@ const TRIP_DATA = {
     { key: "charter", label: "包車", group: "交通" }
   ],
   expenses: [
-    { name: "阿緯", coach: "¥49,200", gearSet: "¥25,020 ($5,459)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "¥27,610", charter: "¥29,429" },
-    { name: "云婷", coach: "¥49,200", gearSet: "¥25,020 ($5,459)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "", charter: "¥29,429" },
-    { name: "致養", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "¥27,610", charter: "¥29,429" },
-    { name: "陞埜", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "", charter: "¥29,429" },
-    { name: "鋒瑋", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "¥27,610", charter: "¥29,429" },
-    { name: "海蒂", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "", charter: "¥29,429" },
-    { name: "思旻", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "¥28,467", hotel2: "¥17,604", hotel3: "$7,500", hotel4: "¥19,400", charter: "¥29,429" }
+    { name: "阿緯", coach: "¥49,200", gearSet: "¥25,020 ($5,459)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "¥27,610", charter: "¥29,429" },
+    { name: "云婷", coach: "¥49,200", gearSet: "¥25,020 ($5,459)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "", charter: "¥29,429" },
+    { name: "致養", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "¥27,610", charter: "¥29,429" },
+    { name: "陞埜", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "", charter: "¥29,429" },
+    { name: "鋒瑋", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "¥27,610", charter: "¥29,429" },
+    { name: "海蒂", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "", charter: "¥29,429" },
+    { name: "思旻", coach: "¥49,200", gearSet: "¥39,060 ($8,523)", liftTicket: "", hotel1: "$6,269", hotel2: "$3,847", hotel3: "$7,500", hotel4: "¥19,400", charter: "¥29,429" }
   ],
   expenseFootnotes: [
     "教練：訂金 $25,200（每人 $3,600，約 ¥17,200）已由阿緯先付；尾款 ¥224,000（每人 ¥32,000）現場用日幣付，預計由鋒瑋代付，1/9 再統一跟大家結",
-    "雪具租借：¥25,020 為雪板、雪鞋、安全帽（阿緯、云婷雪衣雪褲自備）；¥39,060 為雪板、雪鞋、安全帽、雪衣、雪褲全套，已付款 $52,742；每人分攤合計 $53,533，差額 $791 為刷卡手續費",
-    "1/2 洞爺湖畔亭 ／ 1/3 Mahoroba：agoda 12 月會付款",
+    "雪具租借：¥25,020 為雪板、雪鞋、安全帽（阿緯、云婷雪衣雪褲自備）；¥39,060 為雪板、雪鞋、安全帽、雪衣、雪褲全套，刷卡 $52,742 ＋ 手續費 $791 ＝ $53,533，等於每人分攤合計",
+    "1/2 洞爺湖畔亭：agoda 刷卡 $43,233 ＋ 手續費 $648 ＝ $43,881，7 人均分每人 $6,269；1/3 Mahoroba：$26,528 ＋ 手續費 $398 ＝ $26,926，每人 $3,847（每人金額無條件進位到整數）",
     "Bestdayever：已付清給店家",
     "東橫INN：各自現場付款",
     "包車：現場用日幣付，預計由鋒瑋代付，1/9 再統一跟大家結"
@@ -520,8 +520,8 @@ const TRIP_DATA = {
       { key: "coachDeposit", label: "教練訂金", amounts: { all: { twd: 3600, jpy: 17200 } } },
       { key: "gearSet", label: "雪具租借", note: "台幣金額含刷卡手續費", amounts: { all: { twd: 8523, jpy: 39060 }, awei: { twd: 5459, jpy: 25020 }, yunting: { twd: 5459, jpy: 25020 } } },
       { key: "cabin", label: "1/4-1/6 小木屋 Bestdayever", amounts: { all: { twd: 7500 } } },
-      { key: "hotel1", label: "1/2 洞爺湖畔亭", amounts: { all: { twd: null, jpy: 28467 } }, note: "agoda 刷卡含手續費，12/14 確認台幣金額" },
-      { key: "hotel2", label: "1/3 Mahoroba", amounts: { all: { twd: null, jpy: 17604 } }, note: "agoda 刷卡含手續費，12/14 確認台幣金額" }
+      { key: "hotel1", label: "1/2 洞爺湖畔亭", amounts: { all: { twd: 6269 } }, note: "$43,881（含刷卡手續費）÷ 7 人" },
+      { key: "hotel2", label: "1/3 Mahoroba", amounts: { all: { twd: 3847 } }, note: "$26,926（含刷卡手續費）÷ 7 人" }
     ],
     households: [
       { members: ["fengwei", "haidi"], payIn: "jpy", paid: ["cabin"], note: "夫妻一起算；鋒瑋在日本工作，1/2 見面時用日幣把阿緯代墊的一次付清（不跟現場代付的錢互抵）；金額是台幣收款金額（含手續費）依匯率換算成日幣" },
@@ -542,8 +542,10 @@ const TRIP_DATA = {
 
   // 繳費紀錄：主揪代墊項目（原始表單目前只有分類，金額陸續補登）
   payments: [
-    { category: "滑雪教練課訂金", amount: "$25,200", payer: "主揪", date: "", note: "" },
-    { category: "小木屋住宿", amount: "$52,500", payer: "主揪", date: "", note: "" },
-    { category: "雪具租借", amount: "$52,742", payer: "主揪", date: "", note: "" }
+    { category: "滑雪教練課訂金", amount: "$25,200", payer: "阿緯", date: "", note: "" },
+    { category: "小木屋住宿", amount: "$52,500", payer: "阿緯", date: "", note: "" },
+    { category: "雪具租借", amount: "$53,533", payer: "阿緯", date: "", note: "費用 $52,742 ＋ 刷卡手續費 $791" },
+    { category: "1/2 洞爺湖畔亭住宿（agoda）", amount: "$43,881", payer: "阿緯", date: "", note: "房費 $43,233 ＋ 刷卡手續費 $648" },
+    { category: "1/3 Mahoroba 住宿（agoda）", amount: "$26,926", payer: "阿緯", date: "", note: "房費 $26,528 ＋ 刷卡手續費 $398" }
   ]
 };
