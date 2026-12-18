@@ -526,7 +526,7 @@ const TRIP_DATA = {
     households: [
       { members: ["fengwei", "haidi"], payIn: "jpy", paid: ["cabin"], note: "夫妻一起算；鋒瑋在日本工作，1/2 見面時用日幣把阿緯代墊的一次付清（不跟現場代付的錢互抵）；金額是台幣收款金額（含手續費）依匯率換算成日幣" },
       { members: ["zhiyang", "shengzhao"], paid: ["coachDeposit", "gearSet", "cabin"], note: "兩人一起算" },
-      { members: ["simin"], paid: ["coachDeposit", "gearSet", "cabin"] },
+      { members: ["simin"], paid: ["coachDeposit", "gearSet", "cabin", "hotel1", "hotel2"] },
       { members: ["awei", "yunting"], self: true, note: "阿緯、云婷這戶只列出金額，不用收" }
     ],
     // 現場由鋒瑋用日幣代付，回來後大家再跟他結
