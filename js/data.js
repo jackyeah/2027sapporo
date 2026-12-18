@@ -534,9 +534,10 @@ const TRIP_DATA = {
       payer: "鋒瑋",
       items: [
         { label: "包車", perPerson: 29429, people: 7 },
-        { label: "教練尾款", perPerson: 32000, people: 7, total: 224000 }
+        { label: "教練尾款", perPerson: 32000, people: 7, total: 224000 },
+        { label: "1/8 小樽攝影師拍照", perPerson: 18667, people: 3, total: 56000, note: "阿緯、致養、鋒瑋 3 人分（¥56,000 ÷ 3，無條件進位）" }
       ],
-      note: "旅途中由鋒瑋用日幣先付，1/9 再統一跟大家結（阿緯、云婷也一樣）；東橫INN 各自現場付"
+      note: "旅途中由鋒瑋用日幣先付，1/9 再統一跟大家結（阿緯、云婷也一樣）"
     }
   },
 

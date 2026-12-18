@@ -1257,7 +1257,7 @@
           <ul class="settle-rows">
             ${os.items.map(i => `
               <li class="settle-row">
-                <span class="settle-row__label">${i.label}<small>${i.total ? "合計" : "合計約"} ${fmtMoney("jpy", i.total || i.perPerson * i.people)}（${i.people} 人）</small></span>
+                <span class="settle-row__label">${i.label}<small>${i.total ? "合計" : "合計約"} ${fmtMoney("jpy", i.total || i.perPerson * i.people)}（${i.people} 人）</small>${i.note ? `<small>${i.note}</small>` : ""}</span>
                 <span class="settle-row__amount">每人 ${fmtMoney("jpy", i.perPerson)}</span>
               </li>`).join("")}
           </ul>
