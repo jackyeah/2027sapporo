@@ -19,8 +19,8 @@ const PEOPLE = [
 const TRIP_DATA = {
   title: "北海道賞雪",
   subtitle: "2027 冬 · 洞爺湖 · 登別 · 富良野 · 札幌",
-  startDate: "2027-01-02T07:00:00+08:00", // 出發倒數基準（台中清泉崗機場集合時間）
-  endDate: "2027-01-09T18:25+08:00",
+  startDate: "2027-01-02T08:00:00+08:00", // 出發倒數基準（台中清泉崗機場集合時間）
+  endDate: "2027-01-09T19:55+08:00",
 
   flights: [
     {
@@ -29,8 +29,8 @@ const TRIP_DATA = {
       flightNo: "JX318",
       from: { code: "RMQ", name: "台中清泉崗" },
       to: { code: "CTS", name: "新千歲機場" },
-      depart: "09:00",
-      arrive: "15:55",
+      depart: "10:20",
+      arrive: "15:00",
       note: "入關手續，新千歲機場可能需要排隊等候"
     },
     {
@@ -39,8 +39,8 @@ const TRIP_DATA = {
       flightNo: "JX319",
       from: { code: "CTS", name: "新千歲機場" },
       to: { code: "RMQ", name: "台中清泉崗" },
-      depart: "15:00",
-      arrive: "18:25",
+      depart: "16:00",
+      arrive: "19:55",
       note: "提早到機場掛行李，出關後再逛免稅"
     }
   ],
@@ -68,13 +68,13 @@ const TRIP_DATA = {
       title: "出發日．飛往北海道",
       scene: "scene-toya",
       items: [
-        { time: "6:30", place: "台中清泉崗機場", activity: "集合" },
-        { time: "7:00", place: "台中清泉崗機場", activity: "登機手續", important: true },
-        { type: "transport", transport: "flight", label: "JX318　【RMQ】09:00 起飛 → 【CTS】15:55 抵達", note: "國際線入境（排隊入境審查、領行李、海關）一般約 45 分鐘～1.5 小時，碰上多班國際線同時抵達會更久；預計 16:45～17:30 出關" },
-        { time: "16:45-17:30", place: "新千歲機場", activity: "出關後搭包車前往飯店", note: "提醒：跟包車業者約 17:00 接機並提供航班號 JX318，請司機依實際出關時間等候；出關時間不確定，記得確認逾時等候是否另外收費" },
+        { time: "8:00", place: "台中清泉崗機場 第 2 航廈", activity: "集合" },
+        { time: "8:20", place: "台中清泉崗機場 第 2 航廈", activity: "登機手續", important: true },
+        { type: "transport", transport: "flight", label: "JX318　【RMQ】10:20 起飛 → 【CTS】15:00 抵達", note: "國際線入境（排隊入境審查、領行李、海關）一般約 45 分鐘～1.5 小時，碰上多班國際線同時抵達會更久；預計 15:50～16:35 出關" },
+        { time: "17:00", place: "新千歲機場", activity: "出關後搭包車前往飯店", note: "跟包車業者約 17:00 接機，刻意留 2 小時給入境排隊；提早出關的話，可以先在機場逛逛、買點東西吃，等司機來" },
         { type: "transport", transport: "charter", label: "包車前往「洞爺湖」，車程 1.5 小時（單程接送 ¥45,000）" },
-        { time: "18:15-19:00", place: "洞爺湖畔亭飯店", activity: "Check in", note: "預計抵達時間，依出關時間而定；從飯店看往湖的方向可遠眺羊蹄山", stay: true },
-        { time: "17:30-20:30", place: "洞爺湖畔亭飯店", activity: "自助晚餐", note: "晚餐時段 17:30-20:30（已跟飯店確認）；預計 18:15～19:00 抵達，仍有約 1.5-2 小時可以吃，建議 Check in 後先吃飯再泡湯。提醒：如果入境排很久、預計 19:30 後才到，記得打電話告知飯店。懷石小火鍋、小烤肉爐、北海道海鮮，現煮拉麵、甜點、霜淇淋機、刨冰機都有；湖景窗邊座位很熱門", meal: true },
+        { time: "18:30", place: "洞爺湖畔亭飯店", activity: "Check in", note: "預計抵達時間（17:00 上車、車程 1.5 小時）；從飯店看往湖的方向可遠眺羊蹄山", stay: true },
+        { time: "17:30-20:30", place: "洞爺湖畔亭飯店", activity: "自助晚餐", note: "晚餐時段 17:30-20:30（已跟飯店確認）；預計 18:30 抵達，還有約 2 小時可以吃，建議 Check in 後先吃飯再泡湯。提醒：如果入境排很久、預計 19:30 後才到，記得打電話告知飯店。懷石小火鍋、小烤肉爐、北海道海鮮，現煮拉麵、甜點、霜淇淋機、刨冰機都有；湖景窗邊座位很熱門", meal: true },
         { time: "", place: "洞爺湖畔亭頂樓", activity: "露天溫泉", note: "邊泡湯邊眺望洞爺湖夜景" },
         { time: "", place: "洞爺湖", activity: "湖邊散步看夜景", note: "附近可以去 Seicomart，這是北海道才有的便利商店" },
         { time: "21:00", place: "", activity: "鋒瑋 & 海蒂的兩人時間，請大家不要打擾", important: true }
@@ -112,7 +112,7 @@ const TRIP_DATA = {
         { type: "transport", transport: "charter", label: "包車前往「北の峰」雪場，車程約 10-15 分鐘" },
         { time: "14:00-15:15", place: "Rhythm Furano", activity: "雪具租借、尺寸確認、試穿", note: "人多量尺寸、試穿比較花時間，多留一點；事先線上預約可從 13:00 起取件", highlight: true },
         { type: "transport", transport: "charter", label: "包車前往「CoopSapporo 超市 富良野店」，車程 14 分鐘" },
-        { time: "15:30-16:30", place: "CoopSapporo 超市 富良野店", activity: "採買食材，一起帶回民宿" },
+        { time: "15:30-16:30", place: "CoopSapporo 超市 富良野店", activity: "採買食材，一起帶回民宿", note: "記得買 1/5、1/6、1/7 三天的早餐" },
         { type: "transport", transport: "charter", label: "包車前往「Bestdayever」" },
         { time: "17:00", place: "Bestdayever", activity: "Check in", note: "包車在這裡結束；本日包車 8 小時（9:30 出發，17:30 前要結束），中間留了約 30 分鐘緩衝，雪天路況讓車程拉長時可以先壓縮超市採買時間", stay: true },
         { time: "18:00", place: "Bestdayever", activity: "晚餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true }
@@ -123,17 +123,17 @@ const TRIP_DATA = {
       weekday: "二",
       title: "富良野滑雪 Day 1",
       scene: "scene-snowboard-1",
-      planNote: "富良野可以用 Uber、DiDi 叫車，出發前記得先下載 App、綁好付款方式",
+      planNote: "市區移動已另外找包車，時間和費用確認後更新；Uber、DiDi 先下載好 App、綁好付款方式當備案（7 人加雪具要叫 2 台）",
       items: [
-        { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
-        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
+        { time: "07:00-08:00", place: "Bestdayever", activity: "起床吃早餐", note: "1/4 先在超市買好，在小木屋吃；北の峰纜車站的餐廳 10:00 才開，來不及當早餐", meal: true },
+        { type: "transport", transport: "uber", label: "08:15 出發，搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
         { time: "09:00-12:00", place: "北の峰", activity: "教練課", highlight: true },
         { time: "12:00-13:00", place: "北の峰", activity: "午餐休息", meal: true },
         { time: "13:00-16:00", place: "北の峰", activity: "教練課", highlight: true },
         { time: "16:00-17:00", place: "北の峰", activity: "自由滑雪", note: "北の峰一般纜車 16:00 停駛，16:00 後只剩夜間纜車（北の峰第1高速リフト，平日 16:00-18:00），需另購夜間票（平日大人 ¥3,100，2026-27 官網）；白天的票能不能搭夜間纜車可洽雪場 0167-22-1111" },
         { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「森林精靈露台（ニングルテラス）」" },
         { time: "18:00", place: "森林精靈露台（ニングルテラス）", activity: "夜間點燈散策、手作工坊小店", note: "園區內有賣小吃，可以在這邊先墊墊肚子", highlight: true },
-        { time: "19:00", place: "ふらの歓寒村（Kan Kan Mura）", activity: "雪地點燈活動", highlight: true },
+        { time: "19:00", place: "ふらの歓寒村（Kan Kan Mura）", activity: "雪地點燈活動", note: "開放時間 16:00-20:00，最後入場 19:30；入場料每人 ¥500，不用預約（官網 2026-27，期間 12/23-2/28，視積雪調整）", highlight: true },
         { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「Bestdayever」，車程 10 分鐘" },
         { time: "20:00", place: "Bestdayever", activity: "晚餐", note: "待討論，可參考美食清單", foodLink: "furano", meal: true }
       ]
@@ -143,10 +143,10 @@ const TRIP_DATA = {
       weekday: "三",
       title: "富良野滑雪 Day 2",
       scene: "scene-snowboard-2",
-      planNote: "富良野可以用 Uber、DiDi 叫車，出發前記得先下載 App、綁好付款方式",
+      planNote: "市區移動已另外找包車，時間和費用確認後更新；Uber、DiDi 先下載好 App、綁好付款方式當備案（7 人加雪具要叫 2 台）",
       items: [
-        { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
-        { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
+        { time: "07:00-08:00", place: "Bestdayever", activity: "起床吃早餐", note: "1/4 先在超市買好，在小木屋吃；北の峰纜車站的餐廳 10:00 才開，來不及當早餐", meal: true },
+        { type: "transport", transport: "uber", label: "08:15 出發，搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
         { time: "09:00-12:00", place: "北の峰", activity: "教練課", highlight: true },
         { time: "12:00-13:00", place: "北の峰", activity: "午餐休息", meal: true },
         { time: "13:00-17:00", place: "北の峰", activity: "自由滑雪", note: "北の峰一般纜車 16:00 停駛，16:00 後只剩夜間纜車（北の峰第1高速リフト，平日 16:00-18:00），需另購夜間票（平日大人 ¥3,100，2026-27 官網）；白天的票能不能搭夜間纜車可洽雪場 0167-22-1111", highlight: true },
@@ -160,16 +160,16 @@ const TRIP_DATA = {
       title: "富良野滑雪 Day 3 → 移動札幌薄野",
       scene: "scene-snowboard-3",
       items: [
-        { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", meal: true },
+        { time: "08:00-09:00", place: "Bestdayever", activity: "起床吃早餐", note: "1/4 先在超市買好，在小木屋吃；北の峰纜車站的餐廳 10:00 才開，來不及當早餐", meal: true },
         { type: "transport", transport: "uber", label: "搭 Uber／DiDi 前往「北の峰」，車程 10 分鐘" },
-        { time: "10:00-12:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
-        { time: "12:00-13:00", place: "北の峰", activity: "午餐", note: "雪場內用餐，餐廳選擇依現場為主", meal: true },
-        { time: "13:00-14:00", place: "北の峰", activity: "快樂滑雪", highlight: true },
-        { time: "14:00", place: "Rhythm Furano", activity: "歸還雪具", note: "包車 14:00 在 Rhythm 接人，之後同一台車一路載到札幌：Bestdayever 拿行李 → YUMA → 札幌，中途停靠、等候都跟包車業者先確認（原本報價為單程接送 ¥46,000）" },
+        { time: "10:00-11:30", place: "北の峰", activity: "快樂滑雪", highlight: true },
+        { time: "11:30-12:15", place: "北の峰", activity: "午餐", note: "雪場內用餐，餐廳選擇依現場為主", meal: true },
+        { time: "12:15-13:15", place: "北の峰", activity: "快樂滑雪", note: "13:15 收板，慢慢走去還雪具", highlight: true },
+        { time: "13:30-14:00", place: "Rhythm Furano", activity: "歸還雪具", note: "⚠️ 提醒：雪衣、雪褲用租的人還完就沒得穿，記得另外帶保暖外套和褲子，等一下還要坐狗雪橇。包車 14:00 在 Rhythm 接人，之後同一台車一路載到札幌：Bestdayever 拿行李 → YUMA → 札幌，中途停靠、等候都跟包車業者先確認（原本報價為單程接送 ¥46,000）" },
         { type: "transport", transport: "charter", label: "包車回「Bestdayever」拿行李，車程約 10 分鐘" },
-        { time: "14:15", place: "Bestdayever", activity: "拿行李、Check out", note: "建議早上出門滑雪前就先把行李打包好，回來直接搬上車", stay: true },
+        { time: "14:15", place: "Bestdayever", activity: "拿行李、Check out", note: "⚠️ 待確認：訂房網站寫 10:00 前退房，正在詢問能不能把行李寄放到 14:15。建議早上出門滑雪前就先把行李打包好，回來直接搬上車", stay: true },
         { type: "transport", transport: "charter", label: "同一台包車前往「YUMA（遊馬）」，車程約 5-10 分鐘，行李留在車上" },
-        { time: "14:30-15:15", place: "YUMA（遊馬）", activity: "體驗狗狗拉雪橇", note: "狗雪橇冬季營業 9:00-15:00（旅遊網站資料），體驗約 20-30 分鐘（含說明），所以要在 15:00 前開始；預約時順便確認最晚幾點可以開始；需事先電話預約 0167-23-5110", highlight: true, needsBooking: true },
+        { time: "14:30-15:15", place: "YUMA（遊馬）", activity: "體驗狗狗拉雪橇", note: "狗雪橇冬季營業 9:00-15:00（旅遊網站資料），體驗約 20-30 分鐘（含說明），所以要在 15:00 前開始；預約時順便確認最晚幾點可以開始；已寄信預約，等店家回覆；電話 0167-23-5110", highlight: true, needsBooking: true },
         { type: "transport", transport: "charter", label: "同一台包車直接前往「東橫INN 北海道札幌站南口」，車程約 2 小時" },
         { time: "17:15", place: "東橫INN 北海道札幌站南口", activity: "Check in", note: "⚠️ 提醒：東橫INN 是現場付款，Check in 時各房自己付。1/7、1/8 兩晚合計每間費用：雙人房 ¥27,610（阿緯＆云婷、致養＆陞埜、鋒瑋＆海蒂），思旻單人房 ¥19,400", stay: true },
         {
@@ -191,6 +191,7 @@ const TRIP_DATA = {
           time: "21:15",
           place: "薄野街區",
           activity: "看夜景、拍照：薄野十字路口（NIKKA 威士忌大看板）、札幌路面電車、COCONO SUSUKINO、元祖札幌拉麵橫丁、薄野南側霓虹街道",
+          note: "ホワイトイルミネーション（白色燈飾）點燈 16:30-22:00，駅前通會場到 2/11；想看的話今晚 22:00 前順路看，或 1/8 再看，當天動態調整",
           highlight: true
         },
         { time: "22:45~", place: "SEIS（せいす）", activity: "居酒屋：喝酒、續攤", note: "暫定，可從口袋名單改指定其他店。口袋名單裡的狸小路人氣創意日式居酒屋，以北海道新鮮海鮮、釜炊米飯及精選日本酒聞名；<a href=\"https://maps.app.goo.gl/9dPNq4UNr8oBnPWp8\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", foodLink: "sapporo", meal: true, tentative: true, mealLabel: "宵夜（暫定 SEIS 居酒屋）" }
@@ -201,11 +202,11 @@ const TRIP_DATA = {
       weekday: "五",
       title: "自由活動日：小樽",
       scene: "scene-otaru",
-      planNote: "這天沒有包車，交通以 JR／巴士為主；札幌雪祭要 2/4-2/11 才開始，不過市區幾個會場的ホワイトイルミネーション（白色燈飾）1 月仍在展出，晚上可以安排過去看",
+      planNote: "這天沒有包車，交通以 JR／巴士為主；札幌雪祭要 2/4-2/11 才開始，ホワイトイルミネーション（白色燈飾）點燈 16:30-22:00：駅前通到 2/11、札幌站南口和赤れんが一帶 1 月也有，大通會場只到 12/25；1/7 或 1/8 晚上看狀況動態調整",
       items: [
         { time: "07:30-08:30", place: "札幌市區／小樽", activity: "吃早餐", note: "不在東橫INN吃早餐，改在札幌市區或抵達小樽後再吃；目標搭 09:00 祝津線巴士去水族館，札幌吃的話約 08:15 前要搭上 JR，若在小樽吃則要更早出發；待討論，可參考札幌／小樽美食清單", meal: true, foodLink: ["otaru", "sapporo"], mealLabel: "早餐（札幌市區或小樽）" },
         { type: "transport", transport: "ride", label: "搭 JR 前往「小樽駅」，車程約 35 分鐘" },
-        { type: "transport", transport: "ride", label: "轉搭中央巴士前往「小樽水族館」，小樽駅前 3 號乘車處上車，車程約 20-25 分鐘。去程發車（Jorudan 1/8 時刻）：11 祝津線 07:25、08:25、09:00、10:00；10 おたる水族館線 08:40、09:40、10:40；直行 10 號 10:20 起每小時一班。要 10:00 入館建議搭 09:00 祝津線或 09:40 おたる水族館線" },
+        { type: "transport", transport: "ride", label: "轉搭中央巴士前往「小樽水族館」，小樽駅前 3 號乘車處上車，車程約 20-25 分鐘。去程發車（Jorudan 1/8 時刻）：11 祝津線 07:25、08:25、09:00、10:00；10 おたる水族館線 08:40、09:40、10:40；直行 10 號 10:20 起每小時一班。建議搭 09:00 祝津線早點到、不用趕（約 09:25 到，10:00 開館）；沒搭上還有 09:40" },
         { time: "10:00-13:00", place: "小樽水族館", activity: "參觀小樽水族館、看企鵝散步", note: "冬季營業時間 10:00～16:00（最後入館為閉館前 30 分鐘，即 15:30）；企鵝散步每日場次：11:30、12:40、13:30、14:40（共 4 場），這個時段可以看 11:30、12:40 兩場；旅遊網站建議參觀約 2-3 小時，館內有坡度", highlight: true },
         { type: "transport", transport: "ride", label: "搭巴士返回「小樽駅」，車程約 20-25 分鐘。回程發車（Jorudan 1/8 時刻）：12:32、12:50（直行）、13:06、13:32、13:50（直行）、14:06；13:00 離館可搭 13:06 おたる水族館線或 13:32 祝津線" },
         { time: "13:30-14:30", place: "三角市場", activity: "海鮮市場、海鮮丼", note: "暫定，可從口袋名單改指定其他店；營業時間：市場 6:00-17:00、食堂約 7:00-17:00（各店不同），13:30 去時間沒問題；JR小樽駅旁，以新鮮海膽、帝王蟹及豪華海鮮丼聞名；<a href=\"https://maps.app.goo.gl/7qii2Y9oG7diXLYs6\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true, foodLink: "otaru", tentative: true, mealLabel: "午餐（暫定 三角市場）" },
@@ -228,11 +229,11 @@ const TRIP_DATA = {
           ]
         },
         { type: "transport", transport: "ride", label: "從小樽駅前 4 號乘車處搭中央巴士 9 天狗山ロープウェイ線上山。上山發車（Jorudan 1/8 時刻）：17:40、18:10、18:40、19:10，建議搭 18:10" },
-        { time: "18:30-19:30", place: "天狗山", activity: "搭纜車看夜景", note: "日本新三大夜景之一；冬季上山末班纜車 19:48，下山末班 20:00；為了趕渡海家最後點餐，19:30 前要下山搭巴士；<a href=\"https://maps.app.goo.gl/w6o7pMmhCVdetj3H7\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
+        { time: "18:30-19:30", place: "天狗山", activity: "搭纜車看夜景", note: "北海道三大夜景之一；冬季上山末班纜車 19:48，下山末班 20:00；為了趕渡海家最後點餐，19:30 前要下山搭巴士；<a href=\"https://maps.app.goo.gl/w6o7pMmhCVdetj3H7\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", highlight: true },
         { type: "transport", transport: "ride", label: "搭 9 天狗山ロープウェイ線巴士返回「小樽駅前」。下山發車（Jorudan 1/8 時刻）：19:07、19:37、20:07、20:42、21:17（末班），建議搭 19:37" },
         { time: "20:00-20:45", place: "らーめん渡海家", activity: "晚餐：拉麵", note: "暫定，可從口袋名單改指定其他店；在 JR 小樽駅附近，不在堺町通り商店街上，所以安排在天狗山下山回到車站後、搭 JR 回札幌前吃；最後點餐 20:30，下山務必搭 19:37 的巴士（20:07 那班到站可能趕不上）。營業時間 11:00-15:00、17:00-21:30（L.O. 20:30），週二公休（各網站資訊不一，出發前建議電話確認 0134-24-6255）；<a href=\"https://maps.app.goo.gl/qFCS4Mm4smRy9jW46\" target=\"_blank\" rel=\"noopener\">Google 地圖</a>", meal: true, foodLink: "otaru", tentative: true, mealLabel: "晚餐（暫定 渡海家）" },
         { type: "transport", transport: "ride", label: "搭 JR 返回「札幌駅」，車程約 35 分鐘（小樽末班車 23:08，時間很寬裕）" },
-        { time: "21:45~", place: "札幌市區", activity: "自由活動＋宵夜", note: "回到札幌後沒有安排行程，可自由逛薄野、看ホワイトイルミネーション（白色燈飾）或回飯店休息；宵夜待討論，可參考美食清單", meal: true, foodLink: "sapporo", mealLabel: "宵夜（札幌）" }
+        { time: "21:45~", place: "札幌市區", activity: "自由活動＋宵夜", note: "回到札幌後沒有安排行程，可自由逛薄野、看ホワイトイルミネーション（白色燈飾，22:00 熄燈，要看得趕快）或回飯店休息；宵夜待討論，可參考美食清單", meal: true, foodLink: "sapporo", mealLabel: "宵夜（札幌）" }
       ]
     },
     {
@@ -243,10 +244,10 @@ const TRIP_DATA = {
       items: [
         { time: "9:00", place: "東橫INN 北海道札幌站南口", activity: "Check out", stay: true },
         { time: "9:30", place: "札幌市區", activity: "吃早餐", note: "待討論，可參考美食清單", meal: true, foodLink: "sapporo", mealLabel: "早餐" },
-        { type: "transport", transport: "ride", label: "搭 JR 快速 Airport 前往「新千歲機場」，車程約 40 分鐘（非包車，當天沒有包車費用）" },
-        { time: "12:00", place: "新千歲機場", activity: "多留一小時提前抵達，買伴手禮、逛機場" },
+        { type: "transport", transport: "ride", label: "吃完早餐就出發，約 11:00 搭 JR 快速 Airport 前往「新千歲機場」，車程約 40 分鐘（非包車，當天沒有包車費用）" },
+        { time: "12:00", place: "新千歲機場", activity: "提早抵達，買伴手禮、逛機場、吃午餐", note: "班機 16:00 起飛，時間很充裕，可以慢慢逛；行李託運櫃台幾點開放，出發前跟航空公司確認" },
         { time: "12:30", place: "新千歲機場 國內線航廈 4F", activity: "雪初音 SNOWMIKU SKY TOWN", note: "宣傳北海道觀光大使「雪未來（初音未來）」的精品店＋博物館；從國際線航廈走過去約 10 分鐘", people: ["yunting"] },
-        { type: "transport", transport: "flight", label: "JX319　【CTS】15:00 起飛 → 【RMQ】18:25 抵達", note: "提早到機場掛行李，出境後再找東西吃、逛免稅" }
+        { type: "transport", transport: "flight", label: "JX319　【CTS】16:00 起飛 → 【RMQ】19:55 抵達", note: "提早到機場掛行李，出境後再找東西吃、逛免稅" }
       ]
     }
   ],
@@ -395,7 +396,7 @@ const TRIP_DATA = {
             color: "mizu",
             items: [
               { name: "洞爺湖畔", desc: "飯店頂樓露天溫泉可邊泡湯邊眺望洞爺湖夜景；隔天上午湖畔散策能遠眺羊蹄山、走訪湖底軌道與汽船棧橋，湖景日夜皆美。", ig: "https://www.instagram.com/reel/DH0nj9lzHuH/?xtok=aHZ5N3k2bXp6bHVw" },
-              { name: "登別地獄谷", desc: "荒涼奇特的地熱地貌，蒸氣裊裊，視覺張力十足，白天拍照氛圍感很強。1/3 15:00-16:30 行程內。", ig: "https://www.instagram.com/reel/DGsO_pvP3jF/?rpxt=MWI5c2FlaXAwNWdqMw==" }
+              { name: "登別地獄谷", desc: "荒涼奇特的地熱地貌，蒸氣裊裊，視覺張力十足，白天拍照氛圍感很強。1/3 14:30-16:00 行程內。", ig: "https://www.instagram.com/reel/DGsO_pvP3jF/?rpxt=MWI5c2FlaXAwNWdqMw==" }
             ]
           },
           {
@@ -410,7 +411,7 @@ const TRIP_DATA = {
             color: "wakatake",
             items: [
               { name: "小樽運河", desc: "沿岸復古石造倉庫搭配冬季白雪與煤氣燈，氛圍感十足，是小樽最經典的拍照景點。1/8 14:30-16:00 行程內。", map: "https://maps.app.goo.gl/ofiSEMWCHacASSAG9", ig: "https://www.instagram.com/reel/C3cv3CgPX5N/?srtk=bDJucTRlaHRzdnYw" },
-              { name: "天狗山夜景", desc: "日本新三大夜景之一，山頂視野遼闊，夜晚纜車＋夜景很適合拍一組有紀念性的合照。1/8 18:30-19:30 行程內。", map: "https://maps.app.goo.gl/w6o7pMmhCVdetj3H7" }
+              { name: "天狗山夜景", desc: "北海道三大夜景之一，山頂視野遼闊，夜晚纜車＋夜景很適合拍一組有紀念性的合照。1/8 18:30-19:30 行程內。", map: "https://maps.app.goo.gl/w6o7pMmhCVdetj3H7" }
             ]
           },
           {
@@ -442,7 +443,10 @@ const TRIP_DATA = {
     "充電線",
     "盥洗用具（牙刷牙膏）",
     "保養用具",
-    "伴手禮採購清單"
+    "伴手禮採購清單",
+    "冰爪（地獄谷、小樽雪地步道）",
+    "旅遊平安險",
+    "Uber／DiDi App（先綁好付款方式）"
   ],
 
   // 滑雪裝備
@@ -525,7 +529,7 @@ const TRIP_DATA = {
     ],
     households: [
       { members: ["fengwei", "haidi"], payIn: "jpy", paid: ["cabin"], note: "夫妻一起算；鋒瑋在日本工作，1/2 見面時用日幣把阿緯代墊的一次付清（不跟現場代付的錢互抵）；金額是台幣收款金額（含手續費）依匯率換算成日幣" },
-      { members: ["zhiyang", "shengzhao"], paid: ["coachDeposit", "gearSet", "cabin"], note: "兩人一起算" },
+      { members: ["zhiyang", "shengzhao"], paid: ["coachDeposit", "gearSet", "cabin", "hotel1", "hotel2"], note: "兩人一起算" },
       { members: ["simin"], paid: ["coachDeposit", "gearSet", "cabin", "hotel1", "hotel2"] },
       { members: ["awei", "yunting"], self: true, note: "阿緯、云婷這戶只列出金額，不用收" }
     ],
@@ -537,7 +541,7 @@ const TRIP_DATA = {
         { label: "教練尾款", perPerson: 32000, people: 7, total: 224000 },
         { label: "1/8 小樽攝影師拍照", perPerson: 18667, people: 3, total: 56000, note: "阿緯、致養、鋒瑋 3 人分（¥56,000 ÷ 3，無條件進位）" }
       ],
-      note: "旅途中由鋒瑋用日幣先付，1/9 再統一跟大家結（阿緯、云婷也一樣）"
+      note: "三項都只能付現金，合計約 ¥486,000（包車 ¥206,000 ＋ 教練尾款 ¥224,000 ＋ 拍照 ¥56,000），記得先準備好。旅途中由鋒瑋用日幣先付，1/9 再統一跟大家結（阿緯、云婷也一樣）"
     }
   },
 
